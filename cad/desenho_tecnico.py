@@ -1,4 +1,4 @@
-# versão 1.2 | 2026-12-10 19:55 UTC | forro único de PE 30 mm; fundo falso de EVA com ímãs laterais; detalhe D; nova folha 4 e lista de materiais
+# versão 1.3 | 2026-12-10 20:25 UTC | nomenclatura porta-cabo; referência ao caderno de peças (desenho_pecas.pdf)
 """
 Gera cad/desenho_tecnico.pdf a partir da mesma geometria de gerar_modelo.py.
 
@@ -60,11 +60,11 @@ def material(nome):
     n = nome.lower()
     if n.startswith("tampa_face") or n.startswith("base_chapa"):
         return "madeira"
-    if n.startswith("divisoria"):
+    if n.startswith("divisoria") or n.startswith("porta_cabo_divisoria") or n.startswith("porta_cabo_batente"):
         return "madeira"
     if n.startswith("forro_pe30"):
         return "pe30"
-    if n.startswith("apoio_eva") or n.startswith("fundo_falso"):
+    if n.startswith("apoio_eva") or n.startswith("porta_cabo_tampa"):
         return "eva"
     if n.startswith("batente"):
         return "madeira"
@@ -338,7 +338,7 @@ def folha2(pdf, sol):
     # corte A-A: plano Y = 0, olhando de -Y (u = X, v = Z)
     aa = Vista(f, 110, 125, s, "CORTE A-A (longitudinal, plano central)", (110, 278))
     contornos(aa, sol, "X", "Z", lw=0.35, ls="--", ec="#666666",
-              filtro=lambda n, bb: bb.ymin > 0 and n.lower().startswith(("rodizio", "cabo_conector", "cabo_plugue", "ima_", "disco_aco_borda")))
+              filtro=lambda n, bb: bb.ymin > 0 and n.lower().startswith(("rodizio", "cabo_conector", "cabo_plugue", "porta_cabo_ima", "porta_cabo_disco_aco_face")))
     corte(aa, sol, "Y", 0.0, "X", "Z")
     aa.cadeia_h([-g.XE, g.XI0, g.XI0 + g.CALCO, g.NB_X0, g.NB_X1, g.NB_X1 + g.FOLGA, g.DIV_X0, g.COMP_X0,
                  g.XI1, g.XE], ZT, 8)
@@ -348,7 +348,7 @@ def folha2(pdf, sol):
     aa.texto((g.NB_X0 + g.NB_X1) / 2, (g.NB_Z0 + g.NB_Z1) / 2, "NOBREAK\n400 x 330\n(22,9 kg)", fontsize=7)
     aa.texto((g.COMP_X0 + g.XI1) / 2, g.Z_TOPO_INT - 40, "compart.\ncabo\n70", fontsize=5)
     aa.texto((g.COMP_X0 + g.XI1) / 2, g.Z_BASE + 15, "EVA 30", fontsize=4.5, color="white")
-    aa.cadeia_v([g.Z_BASE, g.Z_BASE + g.FUNDO, g.Z_BASE + g.FUNDO + g.BATENTE], g.XE, 30, tam=5)
+    aa.cadeia_v([g.Z_BASE, g.Z_BASE + g.TAMPA_PC, g.Z_BASE + g.TAMPA_PC + g.BATENTE], g.XE, 30, tam=5)
     aa.texto((g.NB_X0 + g.NB_X1) / 2, g.Z_BASE + 5, "apoio EVA 10", fontsize=4.5, color="white")
 
     # corte B-B: plano X = centro do nobreak, olhando de -X (u = -Y, v = Z)
@@ -359,7 +359,7 @@ def folha2(pdf, sol):
     bbv.cota_h(-g.YE, g.YE, ZT, 18)
     bbv.cadeia_v([g.Z_BASE, g.Z_TOPO_INT - g.CALCO, g.Z_TOPO_INT, ZT], g.YE, 8)
 
-    # detalhe D: plano X = ímãs, região do fundo falso, escala 1:2 (eixos próprios para recortar)
+    # detalhe D: plano X = ímãs, região do porta-cabo, escala 1:2 (eixos próprios para recortar)
     xd = g.IMA_X[0]
     axd = f.fig.add_axes([108 / 420, 68 / 297, 160 / 420, 46 / 297])
     axd.set_xlim(-160, 160)
@@ -370,13 +370,13 @@ def folha2(pdf, sol):
     det.ax = axd
     corte(det, sol, "X", xd, "Y", "Z", sinal_u=-1)
     det.cota_h(-g.YI, g.YI, g.Z_BASE, -22, texto=f"{2 * g.YI:g} (sem folga)")
-    det.cota_v(g.Z_BASE, g.Z_BASE + g.FUNDO, -g.YE, -10, texto="30")
+    det.cota_v(g.Z_BASE, g.Z_BASE + g.TAMPA_PC, -g.YE, -10, texto="30")
     det.cota_v(g.Z_BASE, g.IMA_Z, g.YE, 10, texto="15")
-    det.texto(0, g.Z_BASE + 15, "fundo falso EVA 30 mm", fontsize=5.5, color="white")
+    det.texto(0, g.Z_BASE + 15, "tampa do porta-cabo EVA 30 mm", fontsize=5.5, color="white")
     for su in (-1, 1):
         det.ax.annotate("ímã Ø10x3\nna parede", det.P(su * (g.YI + 1.5), g.IMA_Z), det.P(su * 150, g.IMA_Z + 30),
                         fontsize=4.5, ha="center", arrowprops=dict(arrowstyle="-", lw=0.4))
-    f.ax.text(188, 116, f"DETALHE D: fundo falso no plano dos ímãs (X = {xd:g}), escala 1:2", fontsize=7, weight="bold", ha="center")
+    f.ax.text(188, 116, f"DETALHE D: porta-cabo no plano dos ímãs (X = {xd:g}), escala 1:2", fontsize=7, weight="bold", ha="center")
     bbv.texto(0, (g.NB_Z0 + g.NB_Z1) / 2, "NOBREAK\n190 x 330", fontsize=7)
 
     # legenda de materiais
@@ -384,7 +384,7 @@ def folha2(pdf, sol):
     f.ax.text(x, y + 6, "LEGENDA", fontsize=7, weight="bold")
     for i, (mat, rot) in enumerate((("madeira", "Compensado (tampa 10 mm, base 15 mm, divisória 6 mm)"),
                                     ("pe30", "Forro de polietileno expandido 30 mm"),
-                                    ("eva", "EVA: apoio 10 mm e fundo falso 30 mm"),
+                                    ("eva", "EVA: apoio 10 mm e tampa do porta-cabo 30 mm"),
                                     ("aluminio", "Perfil de alumínio"),
                                     ("nobreak", "Nobreak (referência, não cortado)"),
                                     ("cabo", "Cabo de força enrolado (seção)"))):
@@ -396,8 +396,8 @@ def folha2(pdf, sol):
         "NOTAS",
         "1. Em tracejado: rodízios, ímãs, discos e plugues que ficam além do plano de corte.",
         "2. Folga de 3 mm entre o forro de PE 30 mm e o nobreak (por lado e no topo).",
-        "3. Compartimento do cabo fechado por baixo pelo fundo falso de EVA 30 mm, sem folga, rente à borda.",
-        "4. Fundo falso preso por 4 ímãs nas paredes laterais (faces 2 e 4); sai com a chave-ímã (folha 4).",
+        "3. Porta-cabo fechado por baixo por tampa de EVA 30 mm com encaixe justo, rente à borda.",
+        "4. Tampa do porta-cabo fixada por 4 ímãs nas faces 2 e 4; remoção com ferramenta magnética (folha 4).",
         "5. Altura interna da tampa: 10 (EVA) + 330 + 3 + 30 (forro) = 373 mm.",
         "6. Os pequenos retângulos fora das faces 3 e 5 no corte A-A são a seção das alças.",
     ], y=56)
@@ -475,7 +475,7 @@ def folha3(pdf, sol):
 
 
 def folha4(pdf):
-    f = Folha(pdf, "Tampa: forro de PE 30 mm e fundo falso magnético", 4, "1:5 e 1:2")
+    f = Folha(pdf, "Tampa: forro de PE 30 mm e porta-cabo", 4, "1:5 e 1:2")
     s = 0.2
     lim = dict(g.FORRO30)
     st30 = dict(fill=True, fc=ESTILO["pe30"]["fc"], hatch="xxx", lw=0.5)
@@ -490,7 +490,7 @@ def folha4(pdf):
     a, b, c, d, e, h = lim["Forro_PE30_face3"]
     v2.ret(a, b, e, h, **st30)
     v2.ret(g.DIV_X0, g.COMP_X0, g.Z_BASE, g.Z_TOPO_INT, fill=True, fc=ESTILO["madeira"]["fc"], hatch="////", lw=0.4)
-    v2.ret(g.COMP_X0, g.XI1, g.Z_BASE, g.Z_BASE + g.FUNDO, fill=True, fc=ESTILO["eva"]["fc"], lw=0.5)
+    v2.ret(g.COMP_X0, g.XI1, g.Z_BASE, g.Z_BASE + g.TAMPA_PC, fill=True, fc=ESTILO["eva"]["fc"], lw=0.5)
     for x in g.IMA_X:
         v2.circ(x, g.IMA_Z, g.IMA_R, fill=True, fc="#c8c8cc", lw=0.5)
     v2.cadeia_h([g.XI0, g.XI0 + g.CALCO, g.DIV_X0, g.COMP_X0, g.XI1], g.Z_BASE, -6)
@@ -512,10 +512,10 @@ def folha4(pdf):
     vd.cadeia_h([-g.YI, c, r[2], r[3], d, g.YI], g.Z_BASE, -6)
     vd.cadeia_v([g.Z_BASE, r[4], r[5], h], g.YI, 6)
 
-    # fundo falso visto por baixo, escala 1:2: u = Y (horizontal), v = X
+    # tampa do porta-cabo vista por baixo, escala 1:2: u = Y (horizontal), v = X
     s2 = 0.5
     xm = (g.COMP_X0 + g.XI1) / 2
-    vf = Vista(f, 125, 100 - xm * s2, s2, "FUNDO FALSO (vista por baixo), 1:2", (125, 140))
+    vf = Vista(f, 125, 100 - xm * s2, s2, "TAMPA DO PORTA-CABO (vista por baixo), 1:2", (125, 140))
     vf.ret(-g.YI, g.YI, g.COMP_X0, g.XI1, fill=True, fc=ESTILO["eva"]["fc"], lw=0.8)
     for x in g.IMA_X:
         for sy in (-1, 1):
@@ -529,13 +529,13 @@ def folha4(pdf):
 
     f.ax.text(205, 145, "FUNCIONAMENTO", fontsize=7, weight="bold")
     for i, linha in enumerate((
-        "1. O fundo falso é um bloco de EVA 30 mm, encaixado sem folga entre as",
-        "    paredes do compartimento e rente à borda da tampa: não há fresta nem puxador.",
+        "1. A tampa do porta-cabo é um bloco de EVA 30 mm, com encaixe justo entre as",
+        "    paredes do compartimento, rente à borda da tampa do case.",
         "2. Quatro ímãs de neodímio Ø10 x 3 mm ficam embutidos nas paredes laterais",
         "    (faces 2 e 4), alinhados a discos de aço nas bordas do EVA.",
         "3. Dois batentes 10 x 10 mm acima do EVA definem a posição rente.",
-        "4. Para retirar: levante a tampa do case, vire-a e encoste a chave-ímã",
-        "    no centro do fundo falso; ela atrai o disco de aço central e puxa o EVA.",
+        "4. Para retirar: levante a tampa do case, vire-a e encoste a ferramenta magnética",
+        "    no centro da tampa do porta-cabo; ela atrai o disco de aço central e puxa o EVA.",
         "5. A força da chave tem de superar o atrito do EVA e dos ímãs laterais:",
         "    validar com amostra antes da fabricação.",
     )):
@@ -582,13 +582,13 @@ def folha5(pdf, sol):
         ("5", "1", "Forro face 3 (frente)", "Polietileno expandido 30 mm", f"{2 * g.YI:g} x {g.IH - g.CALCO:g}"),
         ("6", "2", "Forro faces 2 e 4", "Polietileno expandido 30 mm", f"{g.DIV_X0 - g.XI0 - g.CALCO:g} x {g.IH - g.CALCO:g}"),
         ("7", "1", "Forro da divisória (com rebaixo)", "Polietileno expandido 30 mm", f"{2 * (g.YI - g.CALCO):g} x {g.IH - g.CALCO:g}"),
-        ("8", "1", "Fundo falso, sem folga", "EVA 30 mm", f"{g.COMP:g} x {2 * g.YI:g} x {g.FUNDO:g}"),
+        ("8", "1", "Tampa do porta-cabo (encaixe justo)", "EVA 30 mm", f"{g.COMP:g} x {2 * g.YI:g} x {g.TAMPA_PC:g}"),
         ("9", "1", "Apoio sob o nobreak", "EVA 10 mm", "400 x 190"),
         ("9a", "4", "Ímã de neodímio, embutido nas faces 2 e 4", "Neodímio N35 ou superior", "Ø10 x 3"),
-        ("9b", "4", "Disco de aço nas bordas do fundo falso", "Aço", "Ø12 x 1"),
+        ("9b", "4", "Disco de aço nas bordas da tampa do porta-cabo", "Aço", "Ø12 x 1"),
         ("9c", "1", "Disco de aço central (alvo da chave)", "Aço", "Ø30 x 1"),
-        ("9d", "1", "Chave-ímã com pega", "Neodímio forte", "a definir em teste"),
-        ("9e", "2", "Batente do fundo falso", "Compensado", f"10 x 10 x {2 * g.YI:g}"),
+        ("9d", "1", "Ferramenta magnética de remoção", "Neodímio forte", "a definir em teste"),
+        ("9e", "2", "Batente da tampa do porta-cabo", "Compensado", f"10 x 10 x {2 * g.YI:g}"),
         ("10", "1 jg", "Perfil macho/fêmea de fechamento", "Alumínio 10 mm", "perímetro 1676"),
         ("11", "8", "Cantoneira em L", "Alumínio 25 mm", "arestas verticais e do topo"),
         ("12", "8", "Canto bola", "Metal cromado", ""),
@@ -620,7 +620,7 @@ if __name__ == "__main__":
     perspectiva(os.path.join(IMG, "preview_fechado.png"))
     perspectiva(os.path.join(IMG, "preview_tampa_levantada_corte.png"), dz=300, zmax=820, azim=-60, elev=20,
                 ocultar=("face2", "Forro_PE30_face2", "Cantoneira", "Canto_bola_sup", "Fecho_borboleta_face2",
-                         "Tampa_face1", "Forro_PE30_face1", "Perfil_aluminio_macho", "Ima_neodimio_face2"))
+                         "Tampa_face1", "Forro_PE30_face1", "Perfil_aluminio_macho", "Porta_cabo_ima_face2"))
     log("imagens de perspectiva geradas")
     sol = solidos(g.montar())
     with PdfPages(PDF) as pdf:

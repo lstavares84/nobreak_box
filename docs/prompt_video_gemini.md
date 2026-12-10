@@ -1,4 +1,4 @@
-<!-- versão 1.2 | 2026-12-10 19:40 UTC | forro único de PE 30 mm; fundo falso magnético -->
+<!-- versão 1.3 | 2026-12-10 20:55 UTC | nomenclatura porta-cabo -->
 
 # Prompt para vídeo do produto no Gemini
 
@@ -40,8 +40,8 @@ O case tem DUAS PARTES:
    - 2 alças de metal cromado com mola, uma em cada face menor (frente e traseira), perto do topo.
    Interior da tampa: forro único de espuma de polietileno cinza escuro de 30 mm cobrindo o topo, a frente
    e as laterais. Perto da face traseira, uma divisória forma um compartimento estreito onde fica guardado
-   o cabo de força enrolado. Esse compartimento é fechado por baixo por um fundo falso de EVA preto,
-   rente à borda e sem puxador, que parece parte da tampa.
+   o cabo de força enrolado. Esse porta-cabo é fechado por baixo por uma tampa de EVA preto,
+   rente à borda da tampa do case.
 
 PROPORÇÕES (manter sempre): o case fechado é um bloco retangular estreito e comprido.
 Medidas externas da tampa: 562 mm de comprimento x 276 mm de largura x 383 mm de altura.
@@ -107,12 +107,12 @@ cinza claro e o forro de espuma cinza escuro que envolvia o nobreak. A tampa sai
 Som: leve atrito de espuma e um "whoosh" suave.
 Narração: "Por dentro, espuma de trinta milímetros envolve e protege o equipamento."
 
-CENA 5 | FUNDO FALSO (8 s)
+CENA 5 | PORTA-CABO (8 s)
 A tampa do case está de cabeça para baixo sobre uma bancada, mostrando a borda interna. Perto de uma das
-pontas, a superfície parece contínua, sem fresta. Uma mão com luva encosta um pequeno ímã vermelho com pega
-nesse ponto e puxa: um bloco de EVA preto sai, revelando o cabo de força enrolado dentro do compartimento.
+pontas fica a tampa de EVA do porta-cabo. Uma mão com luva encosta uma pequena ferramenta magnética vermelha
+e puxa: a tampa de EVA preto sai, mostrando o cabo de força enrolado dentro do porta-cabo.
 Som: um "clique" magnético suave.
-Narração: "Um fundo falso discreto guarda o cabo, e só sai com a chave magnética."
+Narração: "O porta-cabo guarda o cabo de força, pronto para a próxima instalação."
 
 CENA 6 | EM OPERAÇÃO (8 s)
 A tampa está no chão ao lado, de cabeça para baixo. O nobreak está ligado sobre a base com rodízios,

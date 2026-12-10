@@ -1,4 +1,4 @@
-<!-- versão 1.5 | 2026-12-10 19:40 UTC | forro único PE 30 mm e fundo falso magnético de EVA -->
+<!-- versão 1.6 | 2026-12-10 20:55 UTC | porta-cabo; anexos -->
 
 # Rascunho do pedido de orçamento para a Som Case
 
@@ -16,11 +16,11 @@ Formato: case em 2 partes.
    Medida interna (madeira a madeira): 256 x 542 x 373 mm.
    Medida externa aproximada: 276 x 562 x 383 mm.
    Dentro da tampa, uma divisória fixa de compensado de 6 mm, paralela a uma das faces menores,
-   cria um compartimento de 70 mm para o cabo de força.
-   Esse compartimento é fechado por baixo por um FUNDO FALSO de EVA 30 mm, sem folga e rente à borda,
-   sem puxador, preso por 4 ímãs de neodímio Ø10 x 3 mm embutidos nas paredes laterais
-   (discos de aço nas bordas do EVA). Ele só sai com uma chave-ímã, que atrai um disco de aço
-   escondido no centro do EVA. Vocês conseguem fazer esse detalhe?
+   cria um PORTA-CABO de 70 mm para o cabo de força.
+   O porta-cabo é fechado por baixo por uma tampa de EVA 30 mm com encaixe justo, rente à borda,
+   fixada por 4 ímãs de neodímio Ø10 x 3 mm embutidos nas paredes laterais
+   (discos de aço nas bordas do EVA). A remoção é feita com uma ferramenta magnética, que atrai um
+   disco de aço embutido no centro do EVA. Vocês conseguem fazer esse detalhe?
 
 Materiais:
 - Estrutura de 10 mm revestida em Laminado TX preto
@@ -36,6 +36,6 @@ Materiais:
 
 Peso total estimado com o nobreak e o cabo: cerca de 35 kg.
 Qual a densidade (kg/m³) da espuma de polietileno de 30 mm e do EVA de vocês?
-Segue em anexo o desenho técnico com todas as cotas (desenho_tecnico.pdf).
+Seguem em anexo o desenho do conjunto (desenho_tecnico.pdf) e o caderno de peças (desenho_pecas.pdf).
 Poderiam me passar valor, prazo e peso final do case?
 ```

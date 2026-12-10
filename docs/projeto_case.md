@@ -1,4 +1,4 @@
-<!-- versão 1.5 | 2026-12-10 19:40 UTC | forro único de PE 30 mm; fundo falso de EVA 30 mm com ímãs laterais no compartimento do cabo -->
+<!-- versão 1.6 | 2026-12-10 20:55 UTC | nomenclatura porta-cabo; caderno de peças -->
 
 # Projeto do case: base com rodízios + tampa única
 
@@ -26,7 +26,7 @@ Em operação a tampa fica fora, então a ventilação (entrada frontal, exaust�
 
 Medidas do nobreak usadas (ficha técnica e manual oficiais da NHS): **largura 190 mm, comprimento (profundidade) 400 mm, altura 330 mm**. No sketch: L = 400, W = 190, H = 330.
 
-Medidas calculadas com forro de polietileno de 30 mm, apoio de EVA de 10 mm (seção 2.1) e compartimento do cabo com fundo falso (seção 2.2):
+Medidas calculadas com forro de polietileno de 30 mm, apoio de EVA de 10 mm (seção 2.1) e porta-cabo (seção 2.2):
 
 | Item | Cálculo | Valor |
 |------|---------|-------|
@@ -52,19 +52,19 @@ Decisão (revisão 1.5): **um só forro, de PE 30 mm**. O PE de 10 mm foi elimin
 - **Apoio de EVA de 10 mm** sob o nobreak (400 x 190 mm). Dá alguma proteção nos impactos verticais e quase não afunda com o nobreak apoiado o tempo todo.
 - ⚠️ Pergunte à Som Case a densidade (kg/m³) do PE de 30 mm e do EVA.
 
-### 2.2 Compartimento do cabo com fundo falso (revisão 1.5)
+### 2.2 Porta-cabo (revisão 1.6)
 
-O cabo de entrada é destacável nas duas pontas e viaja guardado num compartimento atrás do nobreak, dentro da tampa. Proposta (criação original):
+O cabo de entrada é destacável nas duas pontas e viaja guardado no **porta-cabo**, atrás do nobreak, dentro da tampa. Proposta (criação original):
 
 - **Divisória de compensado de 6 mm**, fixa na tampa, paralela à face 5, da borda inferior até o topo.
 - Vão livre de **70 mm** (sem forro), na largura interna de 256 mm.
-- **Fundo falso de EVA 30 mm** (70 x 256 x 30 mm), encaixado **sem folga** entre a divisória, a face 5 e as faces 2 e 4, **rente à borda da tampa do case**. Sem puxador, sem fresta, sem parafuso aparente: por baixo, parece parte da tampa.
+- **Tampa do porta-cabo em EVA 30 mm** (70 x 256 x 30 mm), com **encaixe justo** entre a divisória, a face 5 e as faces 2 e 4, **rente à borda da tampa do case**.
 - **Ímãs na lateral:** 4 ímãs de neodímio Ø10 x 3 mm embutidos nas paredes laterais (faces 2 e 4), 2 de cada lado, a 18 mm da divisória e da face 5 e a 15 mm da borda. Eles atraem 4 discos de aço Ø12 x 1 mm embutidos nas bordas do EVA.
 - **2 batentes de 10 x 10 mm** acima do EVA (na divisória e na face 5) definem a posição rente.
-- **Para retirar:** levante a tampa do case, vire-a e encoste a **chave-ímã** no centro do fundo falso. Ela atrai um disco de aço Ø30 x 1 mm escondido 2 mm abaixo da superfície do EVA e puxa o fundo falso. Sem a chave, não há onde pegar.
+- **Para retirar:** levante a tampa do case, vire-a e encoste a **ferramenta magnética** no centro da tampa do porta-cabo. Ela atrai um disco de aço Ø30 x 1 mm embutido 2 mm abaixo da superfície do EVA e puxa a tampa.
 - O cabo sobe junto com a tampa. A base fica livre atrás do nobreak.
 
-⚠️ A força da chave tem de vencer o atrito do EVA sem folga mais a atração dos ímãs laterais. Isso depende do ímã e do EVA reais: **teste numa amostra** antes de fabricar.
+⚠️ A força da ferramenta magnética tem de vencer o atrito do EVA sem folga mais a atração dos ímãs laterais. Isso depende do ímã e do EVA reais: **teste numa amostra** antes de fabricar.
 
 Verificação do vão (cálculo próprio, com dados presumidos): um cabo de 1,8 m com cerca de 12 mm de diâmetro, enrolado em oval de cerca de 200 x 300 mm, ocupa cerca de 24 mm de espessura. Os plugues de 20 A têm cerca de 35 a 45 mm. O vão de 70 mm deixa folga.
 
@@ -82,7 +82,7 @@ Pela figura do painel traseiro do manual (cálculo meu sobre a escala da figura)
 
 ### 2.3 Modelo 3D
 
-O modelo 3D paramétrico (assembly e peças em STEP) e o desenho técnico em PDF ([cad/desenho_tecnico.pdf](../cad/desenho_tecnico.pdf)) estão na pasta [cad/](../cad/README.md).
+O modelo 3D paramétrico (assembly e peças em STEP) e o desenho técnico em PDF ([cad/desenho_tecnico.pdf](../cad/desenho_tecnico.pdf)) estão na pasta [cad/](../cad/README.md). O caderno com subconjuntos e peças cotadas é o [cad/desenho_pecas.pdf](../cad/desenho_pecas.pdf).
 
 ## 3. Materiais da Som Case (levantados no site dela)
 
@@ -119,7 +119,7 @@ Produtos mais parecidos com o seu (estrutura de 10 mm com rodas), com os pesos i
 - Cantoneira em L de **25 mm** e 8 cantos de metal cromado (canto bola).
 - **4 fechos borboleta cromados embutidos tamanho GR**, um em cada face lateral (2, 3, 4 e 5), ou 2 nas faces 2 e 4 se preferir menos fechos.
 - **2 alças**: veja a seção 5.
-- Interno da tampa com **forro único de PE 30 mm** (faces 1, 2, 3, 4 e divisória), apoio de EVA de 10 mm sob o nobreak e fundo falso de EVA 30 mm no compartimento do cabo (seções 2.1 e 2.2).
+- Interno da tampa com **forro único de PE 30 mm** (faces 1, 2, 3, 4 e divisória), apoio de EVA de 10 mm sob o nobreak e porta-cabo com tampa de EVA 30 mm (seções 2.1 e 2.2).
 - Base de **15 mm** (ou 10 mm com reforço) para fixar os rodízios com **parafuso passante e porca travante**, não com parafuso de madeira.
 
 ## 4. Parecer sobre o rodízio Colson 43 mm de plástico (30 kg)
@@ -175,4 +175,4 @@ Se preferir alças nas faces 2 e 4 (laterais longas), dá para usar as embutidas
 2. ~~Espessura da espuma~~: resolvido, forro único de PE 30 mm + apoio de EVA 10 mm. Falta conferir o rebaixo da divisória e a densidade das espumas.
 3. Rodízio: 2" ou 3", e se compra separado ou pela Som Case.
 4. Alças nas faces 3 e 5 (externas) ou 2 e 4 (embutidas).
-5. ~~Espaço para o cabo~~: compartimento traseiro de 70 mm com fundo falso magnético de EVA (seção 2.2). Falta medir o cabo e os plugues (⚠️ trena) e testar a força da chave-ímã.
+5. ~~Espaço para o cabo~~: porta-cabo de 70 mm com tampa de EVA de fixação magnética (seção 2.2). Falta medir o cabo e os plugues (⚠️ trena) e testar a força da ferramenta magnética.

@@ -1,4 +1,4 @@
-# versão 1.3 | 2026-12-10 19:45 UTC | forro único de PE 30 mm (sem PE 10 mm); fundo falso de EVA 30 mm sem folga, com ímãs laterais
+# versão 1.4 | 2026-12-10 20:25 UTC | nomenclatura: porta-cabo (tampa de EVA 30 mm com fixação magnética lateral)
 """
 Gera o modelo 3D do case do nobreak NHS NSYS K 3kVA em STEP.
 
@@ -33,8 +33,8 @@ FOLGA = 3                             # folga entre calço e nobreak
 APOIO = 10                            # apoio de EVA sob o nobreak (substitui o tapete)
 DIV = 6                               # divisória do compartimento do cabo
 COMP = 70                             # vão livre do compartimento do cabo (sem forro)
-FUNDO = 30                            # fundo falso de EVA 30 mm, sem folga
-BATENTE = 10                          # batentes 10 x 10 mm acima do fundo falso
+TAMPA_PC = 30                         # tampa do porta-cabo em EVA 30 mm, encaixe justo
+BATENTE = 10                          # batentes 10 x 10 mm acima da tampa do porta-cabo
 BASE_T = 15                           # espessura da base
 RODIZIO_H = 70                        # altura total do rodízio de 2"
 
@@ -104,14 +104,15 @@ FORRO30 = [
     ("Forro_PE30_divisoria", (DIV_X0 - CALCO, DIV_X0, -YI + CALCO, YI - CALCO, Z_BASE, Z_TOPO_INT - CALCO)),
 ]
 
-# ---------------------------------------------------------------- fundo falso do compartimento do cabo
-# Tampa de EVA 30 mm, sem folga, rente à borda da tampa do case. Ímãs nas paredes laterais (faces 2 e 4),
-# discos de aço nas bordas do EVA; disco de aço central, 2 mm abaixo da superfície, para a chave-ímã.
+# ---------------------------------------------------------------- porta-cabo
+# Compartimento para o cabo de força atrás da divisória, fechado por uma tampa de EVA 30 mm com encaixe justo.
+# Fixação: ímãs nas paredes laterais (faces 2 e 4) e discos de aço nas bordas do EVA.
+# Remoção: ferramenta magnética sobre o disco de aço central embutido no EVA.
 # Rebaixo de 10 mm no forro da divisória, sobre as tomadas e a entrada CA (posições aproximadas, conferir no nobreak)
 REBAIXO_TRASEIRO = (DIV_X0 - CALCO, DIV_X0 - CALCO + 10, 15, 65, NB_Z0 + 20, NB_Z0 + 305)
 IMA_R, IMA_E = 5, 3                    # ímã de neodímio Ø10 x 3 mm
 IMA_X = (COMP_X0 + 18, XI1 - 18)       # 219 e 253
-IMA_Z = Z_BASE + FUNDO / 2             # 100
+IMA_Z = Z_BASE + TAMPA_PC / 2             # 100
 CHAVE_R = 15                           # disco de aço central Ø30 x 1 mm
 
 
@@ -119,24 +120,24 @@ def imas_parede():
     out = []
     for sy, face in ((-1, "face2"), (1, "face4")):
         for i, x in enumerate(IMA_X):
-            out.append((f"Ima_neodimio_{face}_{i + 1}", cilindro(IMA_R, IMA_E, "Y", (x, sy * (YI + IMA_E / 2), IMA_Z))))
+            out.append((f"Porta_cabo_ima_{face}_{i + 1}", cilindro(IMA_R, IMA_E, "Y", (x, sy * (YI + IMA_E / 2), IMA_Z))))
     return out
 
 
-def fundo_falso():
+def porta_cabo():
     discos = []
     for sy, face in ((-1, "face2"), (1, "face4")):
         for i, x in enumerate(IMA_X):
-            discos.append((f"Disco_aco_borda_{face}_{i + 1}", cilindro(IMA_R + 1, 1, "Y", (x, sy * (YI - 0.5), IMA_Z))))
-    alvo = ("Disco_aco_central_chave", cilindro(CHAVE_R, 1, "Z", ((COMP_X0 + XI1) / 2, 0, Z_BASE + 2.5)))
-    eva = caixa(COMP_X0, XI1, -YI, YI, Z_BASE, Z_BASE + FUNDO)
+            discos.append((f"Porta_cabo_disco_aco_{face}_{i + 1}", cilindro(IMA_R + 1, 1, "Y", (x, sy * (YI - 0.5), IMA_Z))))
+    alvo = ("Porta_cabo_disco_aco_central", cilindro(CHAVE_R, 1, "Z", ((COMP_X0 + XI1) / 2, 0, Z_BASE + 2.5)))
+    eva = caixa(COMP_X0, XI1, -YI, YI, Z_BASE, Z_BASE + TAMPA_PC)
     for _, d in discos + [alvo]:
         eva = eva.cut(d)
-    pecas = [("Fundo_falso_EVA_30mm", eva, "eva")]
+    pecas = [("Porta_cabo_tampa_EVA_30mm", eva, "eva")]
     pecas += [(n, d, "aco") for n, d in discos + [alvo]]
-    zb0, zb1 = Z_BASE + FUNDO, Z_BASE + FUNDO + BATENTE
-    pecas.append(("Batente_fundo_divisoria", caixa(COMP_X0, COMP_X0 + BATENTE, -YI, YI, zb0, zb1), "compensado"))
-    pecas.append(("Batente_fundo_face5", caixa(XI1 - BATENTE, XI1, -YI, YI, zb0, zb1), "compensado"))
+    zb0, zb1 = Z_BASE + TAMPA_PC, Z_BASE + TAMPA_PC + BATENTE
+    pecas.append(("Porta_cabo_batente_divisoria", caixa(COMP_X0, COMP_X0 + BATENTE, -YI, YI, zb0, zb1), "compensado"))
+    pecas.append(("Porta_cabo_batente_face5", caixa(XI1 - BATENTE, XI1, -YI, YI, zb0, zb1), "compensado"))
     return pecas
 
 
@@ -150,7 +151,7 @@ def tampa():
     pecas.append(("Tampa_face5_traseira", caixa(XI1, XE, -YI, YI, Z_BASE, Z_TOPO_INT), "laminado"))
 
     divisoria = caixa(DIV_X0, COMP_X0, -YI, YI, Z_BASE, Z_TOPO_INT)
-    pecas.append(("Divisoria_compartimento_cabo", divisoria, "compensado"))
+    pecas.append(("Porta_cabo_divisoria", divisoria, "compensado"))
     for nome, lim in FORRO30:
         sol = caixa(*lim)
         if nome == "Forro_PE30_divisoria":
@@ -164,7 +165,7 @@ def tampa():
                 sol = sol.cut(m)
             pecas[idx] = (nome, sol, cor)
     pecas += [(n, m, "ima") for n, m in imas]
-    pecas += fundo_falso()
+    pecas += porta_cabo()
 
     # perfil de alumínio macho (borda inferior da tampa)
     anel = caixa(-XE - 1.5, XE + 1.5, -YE - 1.5, YE + 1.5, Z_BASE + 7, Z_BASE + 25).cut(

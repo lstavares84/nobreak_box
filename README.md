@@ -1,4 +1,4 @@
-<!-- versão 1.5 | 2026-12-10 19:40 UTC | forro único PE 30 mm; fundo falso magnético -->
+<!-- versão 1.6 | 2026-12-10 20:55 UTC | porta-cabo; caderno de peças -->
 
 # nobreak_box
 
@@ -15,9 +15,10 @@ Parâmetros para uso em scripts e modelagem em [data/nobreak_specs.json](data/no
 
 ## Projeto do case
 
-- Conceito: base com rodízios (face 6) + tampa única (faces 1 a 5) com forro único de PE 30 mm, apoio de EVA 10 mm sob o nobreak e compartimento traseiro para o cabo de força fechado por um fundo falso magnético de EVA, travada por 4 fechos.
+- Conceito: base com rodízios (face 6) + tampa única (faces 1 a 5) com forro único de PE 30 mm, apoio de EVA 10 mm sob o nobreak e porta-cabo traseiro (com tampa de EVA de fixação magnética), travada por 4 fechos.
 - Proposta de medidas, materiais da Som Case e parecer sobre os rodízios: [docs/projeto_case.md](docs/projeto_case.md).
 - Rascunho do pedido de orçamento: [docs/briefing_somcase.md](docs/briefing_somcase.md).
 - Modelo 3D (assembly e peças em STEP, para o Autodesk Viewer): [cad/](cad/README.md).
-- Desenho técnico em PDF (A3, 5 folhas): [cad/desenho_tecnico.pdf](cad/desenho_tecnico.pdf).
+- Desenho técnico do conjunto em PDF (A3, 5 folhas): [cad/desenho_tecnico.pdf](cad/desenho_tecnico.pdf).
+- Caderno de desenhos com subconjuntos e peças cotadas (A3, 18 folhas): [cad/desenho_pecas.pdf](cad/desenho_pecas.pdf).
 - Prompt para gerar vídeo do produto no Gemini: [docs/prompt_video_gemini.md](docs/prompt_video_gemini.md).

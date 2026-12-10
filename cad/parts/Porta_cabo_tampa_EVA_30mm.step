@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('Open CASCADE Model'),'2;1');
-FILE_NAME('Open CASCADE Shape Model','2026-12-10T19:33:03',('Author'),(
+FILE_NAME('Open CASCADE Shape Model','2026-12-10T20:19:11',('Author'),(
     'Open CASCADE'),'Open CASCADE STEP processor 7.9','Open CASCADE 7.9'
   ,'Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
@@ -15,8 +15,8 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('Fundo_falso_EVA_30mm_peca','Fundo_falso_EVA_30mm_peca','',
-  (#8));
+#7 = PRODUCT('Porta_cabo_tampa_EVA_30mm_peca',
+  'Porta_cabo_tampa_EVA_30mm_peca','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = SHAPE_REPRESENTATION('',(#11,#15),#19);
@@ -42,7 +42,8 @@ GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#23)) GLOBAL_UNIT_ASSIGNED_CONTEXT(
 #26 = PRODUCT_DEFINITION_SHAPE('','',#27);
 #27 = PRODUCT_DEFINITION('design','',#28,#31);
 #28 = PRODUCT_DEFINITION_FORMATION('','',#29);
-#29 = PRODUCT('Fundo_falso_EVA_30mm','Fundo_falso_EVA_30mm','',(#30));
+#29 = PRODUCT('Porta_cabo_tampa_EVA_30mm','Porta_cabo_tampa_EVA_30mm',''
+  ,(#30));
 #30 = PRODUCT_CONTEXT('',#2,'mechanical');
 #31 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #32 = ADVANCED_BREP_SHAPE_REPRESENTATION('',(#11,#33),#947);
@@ -1121,8 +1122,8 @@ SHAPE_REPRESENTATION_RELATIONSHIP() );
 #954 = ITEM_DEFINED_TRANSFORMATION('','',#11,#15);
 #955 = PRODUCT_DEFINITION_SHAPE('Placement','Placement of an item',#956
   );
-#956 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('176','Fundo_falso_EVA_30mm','',#5
-  ,#27,$);
+#956 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('176','Porta_cabo_tampa_EVA_30mm',
+  '',#5,#27,$);
 #957 = PRODUCT_RELATED_PRODUCT_CATEGORY('part',$,(#29));
 #958 = MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',(#959)
   ,#947);
