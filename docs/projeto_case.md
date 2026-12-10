@@ -1,4 +1,4 @@
-<!-- versão 1.2 | 2026-12-10 16:35 UTC | adiciona compartimento traseiro para o cabo de força; corrige tabela duplicada -->
+<!-- versão 1.3 | 2026-12-10 16:40 UTC | medidas alinhadas ao modelo 3D (tapete de 3 mm incluído); link para a pasta cad -->
 
 # Projeto do case: base com rodízios + tampa única
 
@@ -32,10 +32,10 @@ Medidas calculadas com calços de EVA de 30 mm (seção 2.1) e compartimento do 
 |------|---------|-------|
 | Interno da tampa, W | 190 + 2 x 30 (calço EVA) + 2 x 3 (folga) | **256 mm** |
 | Interno da tampa, L | 30 (EVA frente) + 3 + 400 + 3 + 30 (EVA) + 6 (divisória) + 60 (compartimento do cabo) + 10 (PE) | **542 mm** |
-| Interno da tampa, H | 330 + 3 + 30 (calço do topo) | **363 mm** |
-| Externo da tampa (parede de 10 mm) | | **276 x 562 x 373 mm** |
-| Base | mesma pegada da tampa, 276 x 562 mm, chapa de 15 mm + perfil | cerca de 25 mm |
-| Altura total com rodízio de 2" | 70 + 25 + 373 | **cerca de 470 mm** |
+| Interno da tampa, H | 3 (tapete) + 330 + 3 + 30 (calço do topo) | **366 mm** |
+| Externo da tampa (parede de 10 mm) | | **276 x 562 x 376 mm** |
+| Base | mesma pegada da tampa, 276 x 562 mm, chapa de 15 mm + perfil | 15 mm |
+| Altura total com rodízio de 2" | 70 + 15 + 376 | **cerca de 461 mm** |
 | Peso total estimado com nobreak e cabo | | **cerca de 35 kg** |
 
 A folga de 3 mm por lado serve para a tampa deslizar sobre o nobreak sem arrastar os calços.
@@ -61,7 +61,7 @@ O PE expandido é bem mais macio e menos denso que o EVA. Sozinho, 10 mm de PE *
 O cabo de entrada é destacável nas duas pontas, então ele viaja solto dentro do case. Proposta (criação original):
 
 - **Compartimento atrás do nobreak**, entre uma **divisória de compensado de 6 mm** (fixa na tampa, paralela à face 5) e a face 5.
-- Vão livre de **60 mm**, na largura e altura internas da tampa (236 x 363 mm depois do forro de PE).
+- Vão livre de **60 mm**, na largura e altura internas da tampa (236 x 356 mm depois do forro de PE).
 - A divisória vai até perto da base, com 2 a 3 mm de folga. O compartimento fica **aberto por baixo** e é fechado pela própria base quando a tampa está travada.
 - Ao levantar a tampa, o cabo fica em cima da base, atrás do nobreak, ao lado da tomada de entrada onde vai ser ligado.
 - O cabo vai enrolado em pé dentro do vão, preso com velcro ou abraçadeira de velcro.
@@ -84,8 +84,12 @@ Alternativa mais simples e mais barata: **só PE de 10 mm** em tudo, com tampa d
 Pela figura do painel traseiro do manual (cálculo meu sobre a escala da figura), a **tomada de entrada fica a cerca de 40 mm do chão** e o **conector de bateria externa a cerca de 65 mm**. Uma bandeja com bordas de 30 a 50 mm (como as "tampas de 5 cm" dos racks da Som Case) atrapalharia ligar esses cabos em operação. Por isso a proposta é:
 
 - base **plana**, com o perfil de encaixe só na borda (o perfil macho e fêmea padrão da Som Case);
-- um **tapete de borracha ou EVA de 3 a 5 mm** em cima da base para o nobreak não escorregar;
+- um **tapete de borracha ou EVA de 3 mm** em cima da base para o nobreak não escorregar;
 - opcional: 2 batentes baixos (até 10 mm) nas laterais, só para centralizar o nobreak.
+
+### 2.3 Modelo 3D
+
+O modelo 3D paramétrico (assembly e peças em STEP) está na pasta [cad/](../cad/README.md).
 
 ## 3. Materiais da Som Case (levantados no site dela)
 
@@ -143,7 +147,7 @@ Na carga, o de 30 kg **atende**, mas com pouca margem para impacto.
 
 ### Problemas do rodízio escolhido
 
-1. **Diâmetro pequeno (43 mm):** trava em soleira, junta de piso, cabo no chão e rampa de veículo. A parada brusca é perigosa porque o case é **estreito e alto**: o tombamento lateral começa com cerca de 22° de inclinação (cálculo próprio: bitola de cerca de 206 mm e centro de gravidade a cerca de 260 mm do chão).
+1. **Diâmetro pequeno (43 mm):** trava em soleira, junta de piso, cabo no chão e rampa de veículo. A parada brusca é perigosa porque o case é **estreito e alto**: o tombamento lateral começa com cerca de 21° de inclinação (cálculo próprio: bitola de 196 mm e centro de gravidade a cerca de 255 mm do chão).
 2. **Roda de plástico duro:** faz barulho, risca piso e passa toda a vibração para o nobreak e as baterias.
 3. **Não tem versão com freio na mesma referência:** você quer 2 com trava, então teria de misturar modelos de alturas diferentes, e o case ficaria desnivelado.
 

@@ -1,4 +1,4 @@
-<!-- versão 1.2 | 2026-12-10 16:35 UTC | compartimento traseiro para o cabo de força -->
+<!-- versão 1.3 | 2026-12-10 16:40 UTC | medidas alinhadas ao modelo 3D -->
 
 # Rascunho do pedido de orçamento para a Som Case
 
@@ -13,8 +13,8 @@ Formato: case em 2 partes.
    tapete antiderrapante em cima e 4 rodízios giratórios embaixo (2 com trava).
    Medida externa da base: 276 x 562 mm.
 2) TAMPA ÚNICA (topo + 4 laterais), que desce por cima do nobreak e trava na base.
-   Medida interna (madeira a madeira): 256 x 542 x 363 mm.
-   Medida externa aproximada: 276 x 562 x 373 mm.
+   Medida interna (madeira a madeira): 256 x 542 x 366 mm.
+   Medida externa aproximada: 276 x 562 x 376 mm.
    Dentro da tampa, uma divisória fixa de compensado de 6 mm, paralela a uma das faces menores,
    cria um compartimento de 60 mm para o cabo de força. Ele fica aberto por baixo
    e é fechado pela base quando a tampa está travada.
@@ -24,7 +24,7 @@ Materiais:
 - Perfil macho e fêmea de 10 mm em alumínio na junção tampa e base
 - Cantoneira em L de 25 mm e cantos de metal cromado (bola)
 - 4 fechos borboleta cromados embutidos tamanho GR (1 em cada lateral)
-- 2 alças de metal externas com mola, nas duas faces menores (276 x 373 mm)
+- 2 alças de metal externas com mola, nas duas faces menores (276 x 376 mm)
 - Interno da tampa todo forrado com a espuma de polietileno de 10 mm
 - Calços de EVA de 30 mm colados na madeira, segurando o nobreak com cerca de 3 mm de folga:
   2 em cada lateral maior, 2 tiras no topo, 2 na frente e 2 na divisória

@@ -1,4 +1,4 @@
-<!-- versão 1.1 | 2026-12-10 15:42 UTC | adiciona projeto do case e briefing Som Case -->
+<!-- versão 1.2 | 2026-12-10 16:40 UTC | link para o modelo 3D -->
 
 # nobreak_box
 
@@ -18,3 +18,4 @@ Parâmetros para uso em scripts e modelagem em [data/nobreak_specs.json](data/no
 - Conceito: base com rodízios (face 6) + tampa única (faces 1 a 5) com forro de PE 10 mm, calços de EVA 30 mm e compartimento traseiro para o cabo de força, travada por 4 fechos.
 - Proposta de medidas, materiais da Som Case e parecer sobre os rodízios: [docs/projeto_case.md](docs/projeto_case.md).
 - Rascunho do pedido de orçamento: [docs/briefing_somcase.md](docs/briefing_somcase.md).
+- Modelo 3D (assembly e peças em STEP, para o Autodesk Viewer): [cad/](cad/README.md).
