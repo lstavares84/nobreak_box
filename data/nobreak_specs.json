@@ -1,0 +1,55 @@
+{
+  "_versao": "1.0 | 2026-12-10 15:16 UTC | levantamento inicial",
+  "_fontes": {
+    "F1": "https://nhs.com.br/wp-content/uploads/2026/11/ficha-102267132-2badf02f.pdf",
+    "F2": "https://nhs.com.br/wp-content/uploads/2026/11/manual-102267132-f40f19fe.pdf",
+    "F4": "https://www.kabum.com.br/produto/1038216/nobreak-nhs-nsys-serie-k-online-3kva-6x9ah-220v-rs232-epo-usb-slot-preto-92-o1-k03310"
+  },
+  "modelo": "NHS NSYS Serie K Online 3kVA 6x9Ah 220V",
+  "codigo": "92.O1.K03310",
+  "ean": "7908889501515",
+  "formato": "torre",
+  "dimensoes_mm": { "largura": 190, "profundidade": 400, "altura": 330, "fonte": "F1, F2" },
+  "peso_kg": { "liquido": 22.9, "liquido_manual": 22.5, "com_embalagem": 24.0, "fonte": "F1, F2" },
+  "embalagem_mm": { "altura": 407, "largura": 298, "profundidade": 566, "fonte": "F1" },
+  "termico": {
+    "ventilacao": "forcada, exaustao traseira (2 ventoinhas)",
+    "entrada_ar": "frontal (inferido da figura do manual)",
+    "afastamento_traseira_laterais_mm": [300, 500],
+    "temp_trabalho_c": [-5, 40],
+    "temp_recomendada_c": [20, 25],
+    "umidade_pct": [0, 95],
+    "ruido_dba_1m": 55,
+    "calor_estimado_w": 172,
+    "calor_estimado_btu_h": 588,
+    "calor_estimado_obs": "calculo proprio: 2700 W x (1/0.94 - 1); nao informado pelo fabricante"
+  },
+  "eletrica": {
+    "potencia_va": 3000,
+    "potencia_w": 2700,
+    "potencia_w_ficha": 3000,
+    "entrada_v": 220,
+    "faixa_entrada_v": [120, 295],
+    "plugue_entrada": "20A NBR 14136",
+    "disjuntor_recomendado_a": 32,
+    "tomadas_saida": { "10A": 4, "20A": 2 },
+    "eficiencia_pct": { "rede": 94, "eco": 97 }
+  },
+  "baterias": {
+    "interno": "6 x 12V 9Ah VRLA",
+    "tensao_banco_v": 72,
+    "autonomia_plena_carga_min": 3,
+    "expansao": "conector de bateria externa (engate rapido), cabo 84.C0.001321",
+    "modulos_externos": ["94.MB.007203 MBFP 6x9Ah", "94.MB.007202 MBFG 6x17/18Ah", "94.MB.007200 MBMV 6x45Ah"]
+  },
+  "painel_traseiro": {
+    "topo_esquerdo": ["RS232", "EPO"],
+    "topo_direito": ["USB", "slot inteligente (SNMP/RS485/contato seco)"],
+    "meio_esquerdo": ["2 ventoinhas de exaustao"],
+    "meio_direito": ["6 tomadas de saida"],
+    "base_esquerda": ["conector de bateria externa"],
+    "base_direita": ["entrada CA", "protetor de sobrecorrente"]
+  },
+  "painel_frontal": ["display LCD", "botoes ON/OFF/SELECT", "grade de entrada de ar"],
+  "restricoes": ["nunca deitado", "inclinacao < 5 graus", "piso sem vibracao", "IP20 (sem protecao contra agua)"]
+}
