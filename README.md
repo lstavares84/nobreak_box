@@ -1,4 +1,4 @@
-<!-- versão 1.2 | 2026-12-10 16:40 UTC | link para o modelo 3D -->
+<!-- versão 1.3 | 2026-12-10 16:50 UTC | link para o prompt de vídeo -->
 
 # nobreak_box
 
@@ -19,3 +19,4 @@ Parâmetros para uso em scripts e modelagem em [data/nobreak_specs.json](data/no
 - Proposta de medidas, materiais da Som Case e parecer sobre os rodízios: [docs/projeto_case.md](docs/projeto_case.md).
 - Rascunho do pedido de orçamento: [docs/briefing_somcase.md](docs/briefing_somcase.md).
 - Modelo 3D (assembly e peças em STEP, para o Autodesk Viewer): [cad/](cad/README.md).
+- Prompt para gerar vídeo do produto no Gemini: [docs/prompt_video_gemini.md](docs/prompt_video_gemini.md).
