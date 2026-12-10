@@ -1,4 +1,4 @@
-<!-- versão 1.0 | 2026-12-10 15:42 UTC | rascunho do pedido de orçamento -->
+<!-- versão 1.1 | 2026-12-10 16:12 UTC | medidas e acolchoamento com PE 10 mm + EVA 30 mm -->
 
 # Rascunho do pedido de orçamento para a Som Case
 
@@ -11,19 +11,21 @@ para um nobreak NHS NSYS Série K Online 3kVA (190 x 400 x 330 mm, L x P x A, 22
 Formato: case em 2 partes.
 1) BASE: chapa plana de 15 mm (ou 10 mm com reforço), com perfil de encaixe na borda,
    tapete antiderrapante em cima e 4 rodízios giratórios embaixo (2 com trava).
-   Medida externa da base: 246 x 471 mm.
+   Medida externa da base: 276 x 486 mm.
 2) TAMPA ÚNICA (topo + 4 laterais), que desce por cima do nobreak e trava na base.
-   Medida interna livre: 226 x 451 x 348 mm (já com espuma).
-   Medida externa aproximada: 246 x 471 x 358 mm.
+   Medida interna (madeira a madeira): 256 x 466 x 363 mm.
+   Medida externa aproximada: 276 x 486 x 373 mm.
 
 Materiais:
 - Estrutura de 10 mm revestida em Laminado TX preto
 - Perfil macho e fêmea de 10 mm em alumínio na junção tampa e base
 - Cantoneira em L de 25 mm e cantos de metal cromado (bola)
 - 4 fechos borboleta cromados embutidos tamanho GR (1 em cada lateral)
-- 2 alças de metal externas com mola, nas duas faces menores (246 x 358 mm)
-- Interno da tampa todo forrado com espuma de alta densidade de 15 mm
-  (ou EVA de 10 mm, se vocês trabalharem com EVA)
+- 2 alças de metal externas com mola, nas duas faces menores (276 x 373 mm)
+- Interno da tampa todo forrado com a espuma de polietileno de 10 mm
+- Calços de EVA de 30 mm colados na madeira, segurando o nobreak com cerca de 3 mm de folga:
+  2 em cada lateral maior, 2 tiras no topo, 2 na frente e 2 na traseira
+  (posição da traseira a combinar, para não apertar conectores e ventoinhas)
 - Rodízios: qual diâmetro e carga vocês usam? Preciso de pelo menos 2" (50 mm),
   roda de poliuretano ou borracha, 40 kg ou mais por rodízio, com e sem freio da mesma linha.
 - Fixação dos rodízios com parafuso passante e porca travante.

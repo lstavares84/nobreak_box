@@ -1,4 +1,4 @@
-<!-- versão 1.0 | 2026-12-10 15:40 UTC | primeira proposta do case em duas partes -->
+<!-- versão 1.1 | 2026-12-10 16:12 UTC | acolchoamento revisto com os materiais confirmados pela Som Case (PE 10 mm + calços de EVA 30 mm) -->
 
 # Projeto do case: base com rodízios + tampa única
 
@@ -26,14 +26,36 @@ Em operação a tampa fica fora, então a ventilação (entrada frontal, exaust�
 
 | Item | Cálculo | Valor |
 |------|---------|-------|
-| Interno da tampa, W | 190 + 2 x 15 (espuma) + 2 x 3 (folga) | **226 mm** |
-| Interno da tampa, L | 400 + 2 x 15 + 2 x 3 + 15 (reserva para grades e conectores traseiros) | **451 mm** |
-| Interno da tampa, H | 330 + 15 (espuma do topo) + 3 | **348 mm** |
-| Externo da tampa (parede de 10 mm) | | **246 x 471 x 358 mm** |
-| Base | mesma pegada da tampa, 246 x 471 mm, chapa de 15 mm + perfil | cerca de 25 mm |
-| Altura total com rodízio de 2" | 70 + 25 + 358 | **cerca de 455 mm** |
+Medidas calculadas para os calços de EVA de 30 mm (seção 2.1):
 
-A folga de 3 mm por lado serve para a tampa deslizar sobre o nobreak sem arrastar a espuma. Com espuma de 15 mm ela ainda prende bem o aparelho.
+| Item | Cálculo | Valor |
+|------|---------|-------|
+| Interno da tampa, W | 190 + 2 x 30 (calço EVA) + 2 x 3 (folga) | **256 mm** |
+| Interno da tampa, L | 400 + 2 x 30 + 2 x 3 | **466 mm** |
+| Interno da tampa, H | 330 + 30 (calço do topo) + 3 | **363 mm** |
+| Externo da tampa (parede de 10 mm) | | **276 x 486 x 373 mm** |
+| Base | mesma pegada da tampa, 276 x 486 mm, chapa de 15 mm + perfil | cerca de 25 mm |
+| Altura total com rodízio de 2" | 70 + 25 + 373 | **cerca de 470 mm** |
+
+A folga de 3 mm por lado serve para a tampa deslizar sobre o nobreak sem arrastar os calços.
+
+### 2.1 Acolchoamento (materiais confirmados pela Som Case)
+
+Em 10/12/2026, por WhatsApp (mensagem repassada por você), a Som Case informou que usa **espuma de polietileno expandido (PE) de 10 mm** para acabamento e **EVA de 30 mm para calço**. O site deles chama o PE de "espuma de alta densidade".
+
+O PE expandido é bem mais macio e menos denso que o EVA. Sozinho, 10 mm de PE **não atende** ao seu requisito (10 mm de EVA ou 15 mm de espuma densa). Proposta (criação original):
+
+- **Forro de PE de 10 mm** em todo o interior das faces 1 a 5, como acabamento e proteção contra riscos.
+- **Calços de EVA de 30 mm** colados na madeira nos pontos de apoio. Eles é que seguram e amortecem o nobreak:
+  - **Faces 2 e 4 (laterais):** 2 calços verticais em cada face, perto das quinas frontal e traseira, com cerca de 60 mm de largura e altura quase total.
+  - **Face 1 (topo):** 2 tiras transversais, uma perto da frente e outra perto da traseira, com cerca de 60 mm de largura.
+  - **Face 3 (frente):** 2 calços verticais nas bordas do painel frontal, fora do display e dos botões.
+  - **Face 5 (traseira):** calços só nas áreas lisas do painel traseiro, fora das ventoinhas, tomadas e conectores.
+- Onde não tem calço, sobra um vão de cerca de 20 mm entre o forro de PE e o nobreak. Isso é normal e ajuda a circular o ar se o case pegar sol.
+
+⚠️ A posição exata dos calços da face 5 tem de ser marcada com o nobreak na mão. Pela figura do manual, quase todo o painel traseiro tem conectores, ventoinhas ou tomadas.
+
+Alternativa mais simples e mais barata: **só PE de 10 mm** em tudo, com tampa de 236 x 461 x 353 mm. Ela protege contra riscos e batidas leves, mas não contra quedas e trancos de transporte, então não recomendo para 23 kg de equipamento.
 
 ⚠️ Antes de fechar as medidas com a Som Case, meça o seu nobreak com trena (largura, profundidade e altura, incluindo as grades das ventoinhas e os plugues da traseira).
 
@@ -70,7 +92,7 @@ Produtos mais parecidos com o seu (estrutura de 10 mm com rodas), com os pesos i
 | [Baú 100x50x50 com rodas](https://www.somcase.com.br/cases-bau-e-utilitarios/bau-para-acessorios/hard-case-bau-acessorios-100x50x50-com-rodas-emb10) | 10 mm, perfil 10 mm, cantoneira 25 mm, espuma 10 mm | 4 giratórias 360° | 100 x 50 x 50 cm | 16,9 kg |
 
 **Observações:**
-- Não encontrei **EVA** no catálogo da Som Case, nem espuma de **15 mm**. A maior espessura anunciada é espuma de alta densidade de 10 mm. Como eles fazem sob medida, vale pedir 15 mm (ou 2 camadas de 10 mm) ou EVA. ⚠️ Confirme com eles.
+- O site não cita EVA nem espuma de 15 mm. A Som Case confirmou por WhatsApp que usa **PE expandido de 10 mm** no acabamento e **EVA de 30 mm** em calços (veja a seção 2.1).
 - O site não informa o diâmetro nem a carga das rodas que eles usam.
 
 ### Especificação sugerida para o seu case
@@ -80,7 +102,7 @@ Produtos mais parecidos com o seu (estrutura de 10 mm com rodas), com os pesos i
 - Cantoneira em L de **25 mm** e 8 cantos de metal cromado (canto bola).
 - **4 fechos borboleta cromados embutidos tamanho GR**, um em cada face lateral (2, 3, 4 e 5), ou 2 nas faces 2 e 4 se preferir menos fechos.
 - **2 alças**: veja a seção 5.
-- Interno da tampa (faces 1 a 5) com **espuma de alta densidade de 15 mm** (ou EVA de 10 mm).
+- Interno da tampa (faces 1 a 5) com **forro de PE de 10 mm + calços de EVA de 30 mm** (seção 2.1).
 - Base de **15 mm** (ou 10 mm com reforço) para fixar os rodízios com **parafuso passante e porca travante**, não com parafuso de madeira.
 
 ## 4. Parecer sobre o rodízio Colson 43 mm de plástico (30 kg)
@@ -101,7 +123,7 @@ Na carga, o de 30 kg **atende**, mas com pouca margem para impacto.
 
 ### Problemas do rodízio escolhido
 
-1. **Diâmetro pequeno (43 mm):** trava em soleira, junta de piso, cabo no chão e rampa de veículo. A parada brusca é perigosa porque o case é **estreito e alto**: o tombamento lateral começa com cerca de 19° de inclinação (cálculo próprio: bitola de cerca de 176 mm e centro de gravidade a cerca de 260 mm do chão).
+1. **Diâmetro pequeno (43 mm):** trava em soleira, junta de piso, cabo no chão e rampa de veículo. A parada brusca é perigosa porque o case é **estreito e alto**: o tombamento lateral começa com cerca de 22° de inclinação (cálculo próprio: bitola de cerca de 206 mm e centro de gravidade a cerca de 260 mm do chão).
 2. **Roda de plástico duro:** faz barulho, risca piso e passa toda a vibração para o nobreak e as baterias.
 3. **Não tem versão com freio na mesma referência:** você quer 2 com trava, então teria de misturar modelos de alturas diferentes, e o case ficaria desnivelado.
 
@@ -128,12 +150,12 @@ Recomendo as 2 alças nas **faces 3 e 5** (extremidades), do tipo **metal extern
 - A alça **embutida** ocupa cerca de 25 a 30 mm para dentro e bateria no display (face 3) e nos conectores traseiros (face 5). A externa não invade o interior.
 - Quem levanta pela tampa ergue o conjunto todo pelos 4 fechos. Os fechos borboleta GR aguentam isso, mas ⚠️ confira se estão bem fechados antes de levantar.
 
-Se preferir alças nas faces 2 e 4 (laterais longas), dá para usar as embutidas retráteis, mas o transporte por uma só pessoa fica ruim, porque o case tem só 246 mm de largura.
+Se preferir alças nas faces 2 e 4 (laterais longas), dá para usar as embutidas retráteis, mas o transporte por uma só pessoa fica ruim, porque o case tem só 276 mm de largura.
 
 ## 6. Pontos em aberto
 
 1. Medição real do nobreak (⚠️ trena).
-2. Espessura da espuma: 15 mm de alta densidade ou 10 mm de EVA, conforme a Som Case puder fazer.
+2. ~~Espessura da espuma~~: resolvido, PE de 10 mm + calços de EVA de 30 mm. Falta marcar a posição dos calços da face 5.
 3. Rodízio: 2" ou 3", e se compra separado ou pela Som Case.
 4. Alças nas faces 3 e 5 (externas) ou 2 e 4 (embutidas).
 5. Se vai querer espaço para guardar o cabo de força e os cabos de saída (por exemplo, um bolso na espuma da face 1).
