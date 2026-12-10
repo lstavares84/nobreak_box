@@ -1,4 +1,4 @@
-<!-- versão 1.4 | 2026-12-10 18:30 UTC | calços de PE 30 mm x 120 mm no lugar do EVA; apoio de EVA 10 mm sob o nobreak; desenho técnico -->
+<!-- versão 1.5 | 2026-12-10 19:40 UTC | forro único de PE 30 mm; fundo falso de EVA 30 mm com ímãs laterais no compartimento do cabo -->
 
 # Projeto do case: base com rodízios + tampa única
 
@@ -26,56 +26,49 @@ Em operação a tampa fica fora, então a ventilação (entrada frontal, exaust�
 
 Medidas do nobreak usadas (ficha técnica e manual oficiais da NHS): **largura 190 mm, comprimento (profundidade) 400 mm, altura 330 mm**. No sketch: L = 400, W = 190, H = 330.
 
-Medidas calculadas com calços de polietileno de 30 mm, apoio de EVA de 10 mm (seção 2.1) e compartimento do cabo (seção 2.2):
+Medidas calculadas com forro de polietileno de 30 mm, apoio de EVA de 10 mm (seção 2.1) e compartimento do cabo com fundo falso (seção 2.2):
 
 | Item | Cálculo | Valor |
 |------|---------|-------|
-| Interno da tampa, W | 190 + 2 x 30 (calço PE) + 2 x 3 (folga) | **256 mm** |
-| Interno da tampa, L | 30 (calço frente) + 3 + 400 + 3 + 30 (calço) + 6 (divisória) + 60 (compartimento do cabo) + 10 (PE) | **542 mm** |
-| Interno da tampa, H | 10 (apoio EVA) + 330 + 3 + 30 (calço do topo) | **373 mm** |
+| Interno da tampa, W | 190 + 2 x 30 (forro PE) + 2 x 3 (folga) | **256 mm** |
+| Interno da tampa, L | 30 (forro frente) + 3 + 400 + 3 + 30 (forro) + 6 (divisória) + 70 (compartimento do cabo) | **542 mm** |
+| Interno da tampa, H | 10 (apoio EVA) + 330 + 3 + 30 (forro do topo) | **373 mm** |
 | Externo da tampa (parede de 10 mm) | | **276 x 562 x 383 mm** |
 | Base | mesma pegada da tampa, 276 x 562 mm, chapa de 15 mm + perfil | 15 mm |
 | Altura total com rodízio de 2" | 70 + 15 + 383 | **cerca de 468 mm** |
 | Peso total estimado com nobreak e cabo | | **cerca de 35 kg** |
 
-A folga de 3 mm por lado serve para a tampa deslizar sobre o nobreak sem arrastar os calços.
+A folga de 3 mm por lado serve para a tampa deslizar sobre o nobreak sem arrastar o forro.
 
-### 2.1 Acolchoamento (materiais confirmados pela Som Case)
+### 2.1 Acolchoamento (revisão 1.5)
 
-Em 10/12/2026, por WhatsApp (mensagem repassada por você), a Som Case informou que usa **espuma de polietileno expandido (PE) de 10 mm** para acabamento e **EVA de 30 mm para calço**. O site deles chama o PE de "espuma de alta densidade".
+Materiais informados pela Som Case em 10/12/2026, por WhatsApp (mensagem repassada por você): **polietileno expandido (PE)** de 10 mm e de 30 mm e **EVA de 30 mm**.
 
-O PE expandido é bem mais macio e menos denso que o EVA. Sozinho, 10 mm de PE **não atende** ao seu requisito (10 mm de EVA ou 15 mm de espuma densa). Proposta (criação original):
+Decisão (revisão 1.5): **um só forro, de PE 30 mm**. O PE de 10 mm foi eliminado.
 
-- **Forro de PE de 10 mm** em todo o interior das faces 1 a 5, como acabamento e proteção contra riscos.
-- **Calços de polietileno expandido de 30 mm** (a Som Case também tem PE de 30 mm) colados na madeira nos pontos de apoio. Eles é que seguram e amortecem o nobreak. Para a carga do nobreak (até cerca de 1 psi por calço), o PE amortece melhor que o EVA, que é duro demais para essa carga (revisão 1.4):
-  - **Faces 2 e 4 (laterais):** 2 calços verticais em cada face, perto das quinas frontal e traseira, com **120 mm** de largura e 316 mm de altura (cerca de 0,43 psi).
-  - **Face 1 (topo):** 2 tiras transversais, uma perto da frente e outra perto da traseira, com **120 mm** de largura (cerca de 0,7 psi).
-  - **Face 3 (frente):** 2 calços verticais de 50 mm nas bordas do painel frontal, fora do display e dos botões (cerca de 1,0 psi).
-  - **Traseira:** calços colados na **divisória** do compartimento do cabo (seção 2.2), só nas áreas lisas do painel traseiro, fora das ventoinhas, tomadas e conectores.
-- **Apoio de EVA de 10 mm** sob o nobreak (400 x 190 mm), no lugar do tapete de 3 mm. Dá alguma proteção nos impactos verticais (degrau, guia, porta-malas) e, por ser EVA, quase não afunda com o nobreak apoiado o tempo todo.
-- Onde não tem calço, sobra um vão de cerca de 20 mm entre o forro de PE e o nobreak. Isso é normal e ajuda a circular o ar se o case pegar sol.
-- ⚠️ Pergunte à Som Case a densidade (kg/m³) do PE de 30 mm e do EVA, para validar a largura dos calços.
+- **Forro de PE 30 mm na face inteira** do topo (face 1), da frente (face 3), das laterais (faces 2 e 4) e da divisória, do lado do nobreak. Folga de 3 mm até o nobreak.
+- Carga estática estimada (cálculo próprio): cerca de 0,25 psi nas laterais e 0,4 psi no topo. É um pouco mais macio que os calços de 120 mm da revisão anterior, mas fica dentro da faixa usual do PE expandido.
+- **Rebaixo de 10 mm** no forro da divisória, sobre as tomadas e a entrada CA da traseira do nobreak, que saem de 4 a 6 mm. Sem ele, a espuma ficaria apertada contra os plugues. ⚠️ A posição do rebaixo é aproximada (figura do manual): confira no seu nobreak.
+- **Apoio de EVA de 10 mm** sob o nobreak (400 x 190 mm). Dá alguma proteção nos impactos verticais e quase não afunda com o nobreak apoiado o tempo todo.
+- ⚠️ Pergunte à Som Case a densidade (kg/m³) do PE de 30 mm e do EVA.
 
-⚠️ A posição exata dos calços traseiros tem de ser marcada com o nobreak na mão. Pela figura do manual, quase todo o painel traseiro tem conectores, ventoinhas ou tomadas.
+### 2.2 Compartimento do cabo com fundo falso (revisão 1.5)
 
-### 2.2 Compartimento do cabo de força
+O cabo de entrada é destacável nas duas pontas e viaja guardado num compartimento atrás do nobreak, dentro da tampa. Proposta (criação original):
 
-O cabo de entrada é destacável nas duas pontas, então ele viaja solto dentro do case. Proposta (criação original):
+- **Divisória de compensado de 6 mm**, fixa na tampa, paralela à face 5, da borda inferior até o topo.
+- Vão livre de **70 mm** (sem forro), na largura interna de 256 mm.
+- **Fundo falso de EVA 30 mm** (70 x 256 x 30 mm), encaixado **sem folga** entre a divisória, a face 5 e as faces 2 e 4, **rente à borda da tampa do case**. Sem puxador, sem fresta, sem parafuso aparente: por baixo, parece parte da tampa.
+- **Ímãs na lateral:** 4 ímãs de neodímio Ø10 x 3 mm embutidos nas paredes laterais (faces 2 e 4), 2 de cada lado, a 18 mm da divisória e da face 5 e a 15 mm da borda. Eles atraem 4 discos de aço Ø12 x 1 mm embutidos nas bordas do EVA.
+- **2 batentes de 10 x 10 mm** acima do EVA (na divisória e na face 5) definem a posição rente.
+- **Para retirar:** levante a tampa do case, vire-a e encoste a **chave-ímã** no centro do fundo falso. Ela atrai um disco de aço Ø30 x 1 mm escondido 2 mm abaixo da superfície do EVA e puxa o fundo falso. Sem a chave, não há onde pegar.
+- O cabo sobe junto com a tampa. A base fica livre atrás do nobreak.
 
-- **Compartimento atrás do nobreak**, entre uma **divisória de compensado de 6 mm** (fixa na tampa, paralela à face 5) e a face 5.
-- Vão livre de **60 mm**, na largura e altura internas da tampa (236 x 356 mm depois do forro de PE).
-- A divisória vai até perto da base, com 2 a 3 mm de folga. O compartimento fica **aberto por baixo** e é fechado pela própria base quando a tampa está travada.
-- Ao levantar a tampa, o cabo fica em cima da base, atrás do nobreak, ao lado da tomada de entrada onde vai ser ligado.
-- O cabo vai enrolado em pé dentro do vão, preso com velcro ou abraçadeira de velcro.
+⚠️ A força da chave tem de vencer o atrito do EVA sem folga mais a atração dos ímãs laterais. Isso depende do ímã e do EVA reais: **teste numa amostra** antes de fabricar.
 
-Por que atrás e não em cima:
-- Em cima a tampa ficaria cerca de 65 mm mais alta, subindo o centro de gravidade de um case que já é estreito. Atrás, o case fica mais comprido e ganha estabilidade no sentido do comprimento.
-- Em cima seria preciso uma porta ou uma divisória removível para tirar o cabo. Atrás, o cabo sai sozinho quando a tampa sobe.
-- Em operação, a faixa de 60 mm da base atrás do nobreak fica no chão, abaixo das ventoinhas, e não atrapalha a exaustão.
+Verificação do vão (cálculo próprio, com dados presumidos): um cabo de 1,8 m com cerca de 12 mm de diâmetro, enrolado em oval de cerca de 200 x 300 mm, ocupa cerca de 24 mm de espessura. Os plugues de 20 A têm cerca de 35 a 45 mm. O vão de 70 mm deixa folga.
 
-Verificação do vão (cálculo próprio, com dados presumidos): um cabo de 1,8 m com diâmetro de cerca de 12 mm, enrolado em oval de cerca de 200 x 300 mm, dá cerca de 2 voltas. Isso ocupa cerca de 24 mm de espessura. Os plugues de 20 A (macho NBR 14136 e fêmea do lado do nobreak) têm cerca de 35 a 45 mm de espessura. O vão de 60 mm deixa folga. Cabe também um cabo de saída curto.
-
-⚠️ Meça o seu cabo: comprimento, diâmetro e as 3 medidas de cada plugue. Se algum plugue passar de 50 mm de espessura, aumente o vão.
+⚠️ Meça o seu cabo: comprimento, diâmetro e as 3 medidas de cada plugue.
 
 ⚠️ Antes de fechar as medidas com a Som Case, meça o seu nobreak com trena (largura, profundidade e altura, incluindo as grades das ventoinhas e os plugues da traseira).
 
@@ -126,7 +119,7 @@ Produtos mais parecidos com o seu (estrutura de 10 mm com rodas), com os pesos i
 - Cantoneira em L de **25 mm** e 8 cantos de metal cromado (canto bola).
 - **4 fechos borboleta cromados embutidos tamanho GR**, um em cada face lateral (2, 3, 4 e 5), ou 2 nas faces 2 e 4 se preferir menos fechos.
 - **2 alças**: veja a seção 5.
-- Interno da tampa (faces 1 a 5) com **forro de PE de 10 mm + calços de PE de 30 mm**, e apoio de EVA de 10 mm sob o nobreak (seção 2.1).
+- Interno da tampa com **forro único de PE 30 mm** (faces 1, 2, 3, 4 e divisória), apoio de EVA de 10 mm sob o nobreak e fundo falso de EVA 30 mm no compartimento do cabo (seções 2.1 e 2.2).
 - Base de **15 mm** (ou 10 mm com reforço) para fixar os rodízios com **parafuso passante e porca travante**, não com parafuso de madeira.
 
 ## 4. Parecer sobre o rodízio Colson 43 mm de plástico (30 kg)
@@ -179,7 +172,7 @@ Se preferir alças nas faces 2 e 4 (laterais longas), dá para usar as embutidas
 ## 6. Pontos em aberto
 
 1. Medição real do nobreak (⚠️ trena).
-2. ~~Espessura da espuma~~: resolvido, forro de PE de 10 mm + calços de PE de 30 mm + apoio de EVA de 10 mm. Falta marcar a posição dos calços da divisória e confirmar a densidade das espumas.
+2. ~~Espessura da espuma~~: resolvido, forro único de PE 30 mm + apoio de EVA 10 mm. Falta conferir o rebaixo da divisória e a densidade das espumas.
 3. Rodízio: 2" ou 3", e se compra separado ou pela Som Case.
 4. Alças nas faces 3 e 5 (externas) ou 2 e 4 (embutidas).
-5. ~~Espaço para o cabo~~: compartimento traseiro de 60 mm (seção 2.2). Falta medir o cabo e os plugues (⚠️ trena).
+5. ~~Espaço para o cabo~~: compartimento traseiro de 70 mm com fundo falso magnético de EVA (seção 2.2). Falta medir o cabo e os plugues (⚠️ trena) e testar a força da chave-ímã.

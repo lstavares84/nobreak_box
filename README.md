@@ -1,4 +1,4 @@
-<!-- versão 1.4 | 2026-12-10 18:30 UTC | calços de PE 30 mm; desenho técnico -->
+<!-- versão 1.5 | 2026-12-10 19:40 UTC | forro único PE 30 mm; fundo falso magnético -->
 
 # nobreak_box
 
@@ -15,7 +15,7 @@ Parâmetros para uso em scripts e modelagem em [data/nobreak_specs.json](data/no
 
 ## Projeto do case
 
-- Conceito: base com rodízios (face 6) + tampa única (faces 1 a 5) com forro de PE 10 mm, calços de PE 30 mm, apoio de EVA 10 mm sob o nobreak e compartimento traseiro para o cabo de força, travada por 4 fechos.
+- Conceito: base com rodízios (face 6) + tampa única (faces 1 a 5) com forro único de PE 30 mm, apoio de EVA 10 mm sob o nobreak e compartimento traseiro para o cabo de força fechado por um fundo falso magnético de EVA, travada por 4 fechos.
 - Proposta de medidas, materiais da Som Case e parecer sobre os rodízios: [docs/projeto_case.md](docs/projeto_case.md).
 - Rascunho do pedido de orçamento: [docs/briefing_somcase.md](docs/briefing_somcase.md).
 - Modelo 3D (assembly e peças em STEP, para o Autodesk Viewer): [cad/](cad/README.md).

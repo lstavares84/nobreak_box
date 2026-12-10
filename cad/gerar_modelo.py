@@ -1,4 +1,4 @@
-# versão 1.2 | 2026-12-10 18:25 UTC | calços de PE 30 mm x 120 mm; apoio de EVA 10 mm; painel traseiro do nobreak espelhado conforme o manual
+# versão 1.3 | 2026-12-10 19:45 UTC | forro único de PE 30 mm (sem PE 10 mm); fundo falso de EVA 30 mm sem folga, com ímãs laterais
 """
 Gera o modelo 3D do case do nobreak NHS NSYS K 3kVA em STEP.
 
@@ -28,16 +28,17 @@ def log(msg):
 # ---------------------------------------------------------------- parâmetros
 NB_L, NB_W, NB_H = 400, 190, 330      # nobreak (ficha técnica NHS)
 PAREDE = 10                           # compensado com laminado TX
-PE = 10                               # forro de polietileno expandido
-CALCO = 30                            # calços de polietileno expandido de 30 mm
+CALCO = 30                            # forro de polietileno expandido de 30 mm (face inteira)
 FOLGA = 3                             # folga entre calço e nobreak
 APOIO = 10                            # apoio de EVA sob o nobreak (substitui o tapete)
 DIV = 6                               # divisória do compartimento do cabo
-COMP = 60                             # vão livre do compartimento do cabo
+COMP = 70                             # vão livre do compartimento do cabo (sem forro)
+FUNDO = 30                            # fundo falso de EVA 30 mm, sem folga
+BATENTE = 10                          # batentes 10 x 10 mm acima do fundo falso
 BASE_T = 15                           # espessura da base
 RODIZIO_H = 70                        # altura total do rodízio de 2"
 
-IL = CALCO + FOLGA + NB_L + FOLGA + CALCO + DIV + COMP + PE   # 542
+IL = CALCO + FOLGA + NB_L + FOLGA + CALCO + DIV + COMP        # 542
 IW = NB_W + 2 * (CALCO + FOLGA)                              # 256
 IH = APOIO + NB_H + FOLGA + CALCO                            # 373
 EL, EW, EH = IL + 2 * PAREDE, IW + 2 * PAREDE, IH + PAREDE  # 562, 276, 383
@@ -64,6 +65,8 @@ COR = {
     "pe": cq.Color(0.85, 0.85, 0.80),
     "pe_calco": cq.Color(0.55, 0.75, 0.90),
     "eva": cq.Color(0.12, 0.12, 0.12),
+    "ima": cq.Color(0.75, 0.75, 0.78),
+    "aco": cq.Color(0.45, 0.45, 0.48),
     "borracha": cq.Color(0.20, 0.20, 0.20),
     "nobreak": cq.Color(0.30, 0.30, 0.32),
     "display": cq.Color(0.20, 0.55, 0.85),
@@ -91,27 +94,50 @@ def cilindro(r, h, eixo, centro):
     return c.translate(centro)
 
 
-# ---------------------------------------------------------------- calços de PE 30 mm
+# ---------------------------------------------------------------- forro de PE 30 mm
 # Lista única usada pelo modelo 3D e pelo desenho técnico: (nome, (x0, x1, y0, y1, z0, z1)).
-CZ0, CZ1 = NB_Z0 + 7, NB_Z1 - 7       # altura dos calços verticais
-CALCO_L = 120                         # largura dos calços laterais e das tiras do topo
-CALCOS = []
-for _sy, _face in ((-1, "face2"), (1, "face4")):          # laterais: 2 por face
-    _y0, _y1 = sorted((_sy * YI, _sy * (YI - CALCO)))
-    for _xa, _pos in ((NB_X0 + 5, "frente"), (NB_X1 - 5 - CALCO_L, "tras")):
-        CALCOS.append((f"Calco_PE30_lateral_{_face}_{_pos}", (_xa, _xa + CALCO_L, _y0, _y1, CZ0, CZ1)))
-for _xa, _pos in ((NB_X0 + 10, "frente"), (NB_X1 - 10 - CALCO_L, "tras")):   # topo: 2 tiras
-    CALCOS.append((f"Calco_PE30_topo_{_pos}", (_xa, _xa + CALCO_L, -YI, YI, Z_TOPO_INT - CALCO, Z_TOPO_INT)))
-for _sy, _lado in ((-1, "esq"), (1, "dir")):               # frente: bordas do painel frontal
-    _y0, _y1 = sorted((_sy * 45, _sy * 95))
-    CALCOS.append((f"Calco_PE30_frente_{_lado}", (XI0, XI0 + CALCO, _y0, _y1, CZ0, CZ1)))
-for _sy, _lado in ((-1, "esq"), (1, "dir")):               # divisória: bordas do painel traseiro
-    _y0, _y1 = sorted((_sy * 70, _sy * 95))
-    CALCOS.append((f"Calco_PE30_divisoria_{_lado}", (DIV_X0 - CALCO, DIV_X0, _y0, _y1, CZ0, CZ1)))
+FORRO30 = [
+    ("Forro_PE30_face1_topo", (XI0, DIV_X0, -YI, YI, Z_TOPO_INT - CALCO, Z_TOPO_INT)),
+    ("Forro_PE30_face3", (XI0, XI0 + CALCO, -YI, YI, Z_BASE, Z_TOPO_INT - CALCO)),
+    ("Forro_PE30_face2", (XI0 + CALCO, DIV_X0, -YI, -YI + CALCO, Z_BASE, Z_TOPO_INT - CALCO)),
+    ("Forro_PE30_face4", (XI0 + CALCO, DIV_X0, YI - CALCO, YI, Z_BASE, Z_TOPO_INT - CALCO)),
+    ("Forro_PE30_divisoria", (DIV_X0 - CALCO, DIV_X0, -YI + CALCO, YI - CALCO, Z_BASE, Z_TOPO_INT - CALCO)),
+]
+
+# ---------------------------------------------------------------- fundo falso do compartimento do cabo
+# Tampa de EVA 30 mm, sem folga, rente à borda da tampa do case. Ímãs nas paredes laterais (faces 2 e 4),
+# discos de aço nas bordas do EVA; disco de aço central, 2 mm abaixo da superfície, para a chave-ímã.
+# Rebaixo de 10 mm no forro da divisória, sobre as tomadas e a entrada CA (posições aproximadas, conferir no nobreak)
+REBAIXO_TRASEIRO = (DIV_X0 - CALCO, DIV_X0 - CALCO + 10, 15, 65, NB_Z0 + 20, NB_Z0 + 305)
+IMA_R, IMA_E = 5, 3                    # ímã de neodímio Ø10 x 3 mm
+IMA_X = (COMP_X0 + 18, XI1 - 18)       # 219 e 253
+IMA_Z = Z_BASE + FUNDO / 2             # 100
+CHAVE_R = 15                           # disco de aço central Ø30 x 1 mm
 
 
-def calcos():
-    return [(nome, caixa(*lim)) for nome, lim in CALCOS]
+def imas_parede():
+    out = []
+    for sy, face in ((-1, "face2"), (1, "face4")):
+        for i, x in enumerate(IMA_X):
+            out.append((f"Ima_neodimio_{face}_{i + 1}", cilindro(IMA_R, IMA_E, "Y", (x, sy * (YI + IMA_E / 2), IMA_Z))))
+    return out
+
+
+def fundo_falso():
+    discos = []
+    for sy, face in ((-1, "face2"), (1, "face4")):
+        for i, x in enumerate(IMA_X):
+            discos.append((f"Disco_aco_borda_{face}_{i + 1}", cilindro(IMA_R + 1, 1, "Y", (x, sy * (YI - 0.5), IMA_Z))))
+    alvo = ("Disco_aco_central_chave", cilindro(CHAVE_R, 1, "Z", ((COMP_X0 + XI1) / 2, 0, Z_BASE + 2.5)))
+    eva = caixa(COMP_X0, XI1, -YI, YI, Z_BASE, Z_BASE + FUNDO)
+    for _, d in discos + [alvo]:
+        eva = eva.cut(d)
+    pecas = [("Fundo_falso_EVA_30mm", eva, "eva")]
+    pecas += [(n, d, "aco") for n, d in discos + [alvo]]
+    zb0, zb1 = Z_BASE + FUNDO, Z_BASE + FUNDO + BATENTE
+    pecas.append(("Batente_fundo_divisoria", caixa(COMP_X0, COMP_X0 + BATENTE, -YI, YI, zb0, zb1), "compensado"))
+    pecas.append(("Batente_fundo_face5", caixa(XI1 - BATENTE, XI1, -YI, YI, zb0, zb1), "compensado"))
+    return pecas
 
 
 # ---------------------------------------------------------------- tampa
@@ -123,26 +149,22 @@ def tampa():
     pecas.append(("Tampa_face3_frente", caixa(-XE, XI0, -YI, YI, Z_BASE, Z_TOPO_INT), "laminado"))
     pecas.append(("Tampa_face5_traseira", caixa(XI1, XE, -YI, YI, Z_BASE, Z_TOPO_INT), "laminado"))
 
-    divisoria = caixa(DIV_X0, COMP_X0, -YI, YI, Z_BASE + 3, Z_TOPO_INT)
-    lista_calcos = calcos()
-
-    # forro de PE nas faces 1 a 5, recortado onde há calço e divisória
-    forros = [
-        ("Forro_PE_face1_topo", caixa(XI0, XI1, -YI, YI, Z_TOPO_INT - PE, Z_TOPO_INT)),
-        ("Forro_PE_face2", caixa(XI0, XI1, -YI, -YI + PE, Z_BASE, Z_TOPO_INT - PE)),
-        ("Forro_PE_face4", caixa(XI0, XI1, YI - PE, YI, Z_BASE, Z_TOPO_INT - PE)),
-        ("Forro_PE_face3", caixa(XI0, XI0 + PE, -YI + PE, YI - PE, Z_BASE, Z_TOPO_INT - PE)),
-        ("Forro_PE_face5", caixa(XI1 - PE, XI1, -YI + PE, YI - PE, Z_BASE, Z_TOPO_INT - PE)),
-    ]
-    for nome, forro in forros:
-        for _, c in lista_calcos:
-            forro = forro.cut(c)
-        forro = forro.cut(divisoria)
-        pecas.append((nome, forro, "pe"))
-
+    divisoria = caixa(DIV_X0, COMP_X0, -YI, YI, Z_BASE, Z_TOPO_INT)
     pecas.append(("Divisoria_compartimento_cabo", divisoria, "compensado"))
-    for nome, c in lista_calcos:
-        pecas.append((nome, c, "pe_calco"))
+    for nome, lim in FORRO30:
+        sol = caixa(*lim)
+        if nome == "Forro_PE30_divisoria":
+            sol = sol.cut(caixa(*REBAIXO_TRASEIRO))   # alívio para tomadas e entrada CA do nobreak
+        pecas.append((nome, sol, "pe_calco"))
+    # ímãs embutidos nas paredes laterais (rebaixo na madeira)
+    imas = imas_parede()
+    for idx, (nome, sol, cor) in enumerate(pecas):
+        if nome in ("Tampa_face2_lateral", "Tampa_face4_lateral"):
+            for _, m in imas:
+                sol = sol.cut(m)
+            pecas[idx] = (nome, sol, cor)
+    pecas += [(n, m, "ima") for n, m in imas]
+    pecas += fundo_falso()
 
     # perfil de alumínio macho (borda inferior da tampa)
     anel = caixa(-XE - 1.5, XE + 1.5, -YE - 1.5, YE + 1.5, Z_BASE + 7, Z_BASE + 25).cut(
@@ -248,9 +270,9 @@ def nobreak():
 def cabo():
     xc = COMP_X0 + COMP / 2
     rolo = cq.Workplane("YZ").add(cq.Solid.makeTorus(100, 12, pnt=cq.Vector(0, 0, 0), dir=cq.Vector(1, 0, 0)))
-    rolo = rolo.translate((xc, 0, Z_BASE + 185))
-    plug_m = caixa(xc - 22, xc + 22, -80, -40, Z_BASE + 5, Z_BASE + 65)
-    plug_f = caixa(xc - 20, xc + 20, 40, 80, Z_BASE + 5, Z_BASE + 75)
+    rolo = rolo.translate((xc, 0, Z_BASE + 200))
+    plug_m = caixa(xc - 22, xc + 22, -80, -40, Z_BASE + 35, Z_BASE + 85)
+    plug_f = caixa(xc - 20, xc + 20, 40, 80, Z_BASE + 35, Z_BASE + 95)
     return [("Cabo_forca_enrolado", rolo, "cabo"),
             ("Cabo_plugue_macho_NBR14136_20A", plug_m, "plugue"),
             ("Cabo_conector_femea_lado_nobreak", plug_f, "plugue")]

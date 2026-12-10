@@ -1,4 +1,4 @@
-# versão 1.1 | 2026-12-10 18:55 UTC | ajustes de layout; seções em polígono real; vistas do nobreak separadas por face
+# versão 1.2 | 2026-12-10 19:55 UTC | forro único de PE 30 mm; fundo falso de EVA com ímãs laterais; detalhe D; nova folha 4 e lista de materiais
 """
 Gera cad/desenho_tecnico.pdf a partir da mesma geometria de gerar_modelo.py.
 
@@ -62,12 +62,12 @@ def material(nome):
         return "madeira"
     if n.startswith("divisoria"):
         return "madeira"
-    if n.startswith("forro_pe"):
-        return "pe"
-    if n.startswith("calco_pe30"):
+    if n.startswith("forro_pe30"):
         return "pe30"
-    if n.startswith("apoio_eva"):
+    if n.startswith("apoio_eva") or n.startswith("fundo_falso"):
         return "eva"
+    if n.startswith("batente"):
+        return "madeira"
     if n.startswith("nobreak"):
         return "nobreak"
     if n.startswith("cabo_forca"):
@@ -338,33 +338,53 @@ def folha2(pdf, sol):
     # corte A-A: plano Y = 0, olhando de -Y (u = X, v = Z)
     aa = Vista(f, 110, 125, s, "CORTE A-A (longitudinal, plano central)", (110, 278))
     contornos(aa, sol, "X", "Z", lw=0.35, ls="--", ec="#666666",
-              filtro=lambda n, bb: bb.ymin > 0 and n.lower().startswith(("rodizio", "calco", "cabo_conector", "cabo_plugue")))
+              filtro=lambda n, bb: bb.ymin > 0 and n.lower().startswith(("rodizio", "cabo_conector", "cabo_plugue", "ima_", "disco_aco_borda")))
     corte(aa, sol, "Y", 0.0, "X", "Z")
     aa.cadeia_h([-g.XE, g.XI0, g.XI0 + g.CALCO, g.NB_X0, g.NB_X1, g.NB_X1 + g.FOLGA, g.DIV_X0, g.COMP_X0,
-                 g.XI1 - g.PE, g.XI1, g.XE], ZT, 8)
+                 g.XI1, g.XE], ZT, 8)
     aa.cota_h(-g.XE, g.XE, ZT, 18)
     aa.cadeia_v([0, g.RODIZIO_H, g.Z_BASE, g.NB_Z0, g.NB_Z1, g.NB_Z1 + g.FOLGA, g.Z_TOPO_INT, ZT], g.XE, 8)
     aa.cota_v(0, ZT, g.XE, 20)
     aa.texto((g.NB_X0 + g.NB_X1) / 2, (g.NB_Z0 + g.NB_Z1) / 2, "NOBREAK\n400 x 330\n(22,9 kg)", fontsize=7)
-    aa.texto((g.COMP_X0 + g.XI1 - g.PE) / 2, g.Z_TOPO_INT - 40, "compart.\ncabo\n60", fontsize=5)
+    aa.texto((g.COMP_X0 + g.XI1) / 2, g.Z_TOPO_INT - 40, "compart.\ncabo\n70", fontsize=5)
+    aa.texto((g.COMP_X0 + g.XI1) / 2, g.Z_BASE + 15, "EVA 30", fontsize=4.5, color="white")
+    aa.cadeia_v([g.Z_BASE, g.Z_BASE + g.FUNDO, g.Z_BASE + g.FUNDO + g.BATENTE], g.XE, 30, tam=5)
     aa.texto((g.NB_X0 + g.NB_X1) / 2, g.Z_BASE + 5, "apoio EVA 10", fontsize=4.5, color="white")
 
-    # corte B-B: plano X = calço lateral frontal, olhando de -X (u = -Y, v = Z)
-    xb = g.NB_X0 + 5 + g.CALCO_L / 2
+    # corte B-B: plano X = centro do nobreak, olhando de -X (u = -Y, v = Z)
+    xb = (g.NB_X0 + g.NB_X1) / 2
     bbv = Vista(f, 330, 125, s, f"CORTE B-B (transversal, X = {xb:g})", (330, 278))
     corte(bbv, sol, "X", xb, "Y", "Z", sinal_u=-1)
     bbv.cadeia_h([-g.YE, -g.YI, -g.YI + g.CALCO, -g.NB_W / 2, g.NB_W / 2, g.YI - g.CALCO, g.YI, g.YE], ZT, 8)
     bbv.cota_h(-g.YE, g.YE, ZT, 18)
-    bbv.cadeia_v([g.Z_BASE, g.CZ0, g.CZ1, g.Z_TOPO_INT - g.CALCO, g.Z_TOPO_INT, ZT], g.YE, 8)
+    bbv.cadeia_v([g.Z_BASE, g.Z_TOPO_INT - g.CALCO, g.Z_TOPO_INT, ZT], g.YE, 8)
+
+    # detalhe D: plano X = ímãs, região do fundo falso, escala 1:2 (eixos próprios para recortar)
+    xd = g.IMA_X[0]
+    axd = f.fig.add_axes([108 / 420, 68 / 297, 160 / 420, 46 / 297])
+    axd.set_xlim(-160, 160)
+    axd.set_ylim(62, 154)
+    axd.set_aspect("equal")
+    axd.axis("off")
+    det = Vista(f, 0, 0, 1)
+    det.ax = axd
+    corte(det, sol, "X", xd, "Y", "Z", sinal_u=-1)
+    det.cota_h(-g.YI, g.YI, g.Z_BASE, -22, texto=f"{2 * g.YI:g} (sem folga)")
+    det.cota_v(g.Z_BASE, g.Z_BASE + g.FUNDO, -g.YE, -10, texto="30")
+    det.cota_v(g.Z_BASE, g.IMA_Z, g.YE, 10, texto="15")
+    det.texto(0, g.Z_BASE + 15, "fundo falso EVA 30 mm", fontsize=5.5, color="white")
+    for su in (-1, 1):
+        det.ax.annotate("ímã Ø10x3\nna parede", det.P(su * (g.YI + 1.5), g.IMA_Z), det.P(su * 150, g.IMA_Z + 30),
+                        fontsize=4.5, ha="center", arrowprops=dict(arrowstyle="-", lw=0.4))
+    f.ax.text(188, 116, f"DETALHE D: fundo falso no plano dos ímãs (X = {xd:g}), escala 1:2", fontsize=7, weight="bold", ha="center")
     bbv.texto(0, (g.NB_Z0 + g.NB_Z1) / 2, "NOBREAK\n190 x 330", fontsize=7)
 
     # legenda de materiais
     x, y = 270, 90
     f.ax.text(x, y + 6, "LEGENDA", fontsize=7, weight="bold")
     for i, (mat, rot) in enumerate((("madeira", "Compensado (tampa 10 mm, base 15 mm, divisória 6 mm)"),
-                                    ("pe", "Forro de polietileno expandido 10 mm"),
-                                    ("pe30", "Calço de polietileno expandido 30 mm"),
-                                    ("eva", "Apoio de EVA 10 mm sob o nobreak"),
+                                    ("pe30", "Forro de polietileno expandido 30 mm"),
+                                    ("eva", "EVA: apoio 10 mm e fundo falso 30 mm"),
                                     ("aluminio", "Perfil de alumínio"),
                                     ("nobreak", "Nobreak (referência, não cortado)"),
                                     ("cabo", "Cabo de força enrolado (seção)"))):
@@ -374,13 +394,13 @@ def folha2(pdf, sol):
 
     f.notas([
         "NOTAS",
-        "1. Em tracejado: rodízios, calços e plugues que ficam além do plano de corte.",
-        "2. Folga de 3 mm entre os calços e o nobreak (por lado e no topo).",
-        "3. Divisória fixa na tampa, 3 mm acima da base: o compartimento do cabo é aberto por baixo.",
-        "4. No corte A-A o forro da face 3 aparece porque os calços frontais ficam fora do plano central.",
-        "5. Altura interna da tampa: 10 (EVA) + 330 + 3 + 30 (calço) = 373 mm.",
+        "1. Em tracejado: rodízios, ímãs, discos e plugues que ficam além do plano de corte.",
+        "2. Folga de 3 mm entre o forro de PE 30 mm e o nobreak (por lado e no topo).",
+        "3. Compartimento do cabo fechado por baixo pelo fundo falso de EVA 30 mm, sem folga, rente à borda.",
+        "4. Fundo falso preso por 4 ímãs nas paredes laterais (faces 2 e 4); sai com a chave-ímã (folha 4).",
+        "5. Altura interna da tampa: 10 (EVA) + 330 + 3 + 30 (forro) = 373 mm.",
         "6. Os pequenos retângulos fora das faces 3 e 5 no corte A-A são a seção das alças.",
-    ], y=72)
+    ], y=56)
     f.salvar()
 
 
@@ -455,64 +475,78 @@ def folha3(pdf, sol):
 
 
 def folha4(pdf):
-    f = Folha(pdf, "Tampa: posição dos calços de polietileno 30 mm (vistas internas)", 4, "1:5")
+    f = Folha(pdf, "Tampa: forro de PE 30 mm e fundo falso magnético", 4, "1:5 e 1:2")
     s = 0.2
+    lim = dict(g.FORRO30)
+    st30 = dict(fill=True, fc=ESTILO["pe30"]["fc"], hatch="xxx", lw=0.5)
 
-    def caixa_lim(nome):
-        return dict(g.CALCOS)[nome]
-
-    # face 2 vista por dentro (de +Y para -Y): u = -X? manter u = X para leitura, indicar frente à esquerda
+    # face 2 vista por dentro: u = X, v = Z
     v2 = Vista(f, 125, 160, s, "FACE 2 (interna)", (125, 268))
     v2.ret(g.XI0, g.XI1, g.Z_BASE, g.Z_TOPO_INT, lw=0.8)
-    v2.ret(g.DIV_X0, g.COMP_X0, g.Z_BASE + 3, g.Z_TOPO_INT, fill=True, fc=ESTILO["madeira"]["fc"], hatch="////", lw=0.4)
-    for nome, (a, b, c, d, e, h) in g.CALCOS:
-        if "face2" in nome:
-            v2.ret(a, b, e, h, fill=True, fc=ESTILO["pe30"]["fc"], hatch="xxx", lw=0.5)
-        if "topo" in nome:
-            v2.ret(a, b, e, h, fill=True, fc=ESTILO["pe30"]["fc"], hatch="xxx", lw=0.5)
-    lat = [n for n in g.CALCOS if "face2" in n[0]]
-    xs = [g.XI0] + [v for _, lim in lat for v in lim[:2]] + [g.DIV_X0]
-    v2.cadeia_h(xs, g.Z_BASE, -6)
-    v2.cadeia_v([g.Z_BASE, g.CZ0, g.CZ1, g.Z_TOPO_INT], g.XI0, -6)
+    a, b, c, d, e, h = lim["Forro_PE30_face2"]
+    v2.ret(a, b, e, h, **st30)
+    a, b, c, d, e, h = lim["Forro_PE30_face1_topo"]
+    v2.ret(a, b, e, h, **st30)
+    a, b, c, d, e, h = lim["Forro_PE30_face3"]
+    v2.ret(a, b, e, h, **st30)
+    v2.ret(g.DIV_X0, g.COMP_X0, g.Z_BASE, g.Z_TOPO_INT, fill=True, fc=ESTILO["madeira"]["fc"], hatch="////", lw=0.4)
+    v2.ret(g.COMP_X0, g.XI1, g.Z_BASE, g.Z_BASE + g.FUNDO, fill=True, fc=ESTILO["eva"]["fc"], lw=0.5)
+    for x in g.IMA_X:
+        v2.circ(x, g.IMA_Z, g.IMA_R, fill=True, fc="#c8c8cc", lw=0.5)
+    v2.cadeia_h([g.XI0, g.XI0 + g.CALCO, g.DIV_X0, g.COMP_X0, g.XI1], g.Z_BASE, -6)
+    v2.cadeia_v([g.Z_BASE, g.Z_TOPO_INT - g.CALCO, g.Z_TOPO_INT], g.XI0, -6)
     v2.texto(g.XI0 + 10, g.Z_TOPO_INT + 12, "FRENTE (face 3)", fontsize=5, ha="left")
     v2.texto(g.XI1 - 10, g.Z_TOPO_INT + 12, "TRASEIRA (face 5)", fontsize=5, ha="right")
     v2.texto((g.COMP_X0 + g.XI1) / 2, (g.Z_BASE + g.Z_TOPO_INT) / 2, "cabo", fontsize=5, rotation=90)
+    v2.texto(0, (g.Z_BASE + g.Z_TOPO_INT) / 2, "forro PE 30 mm (face inteira)", fontsize=6,
+             bbox=dict(fc="white", ec="none", pad=1))
 
-    # face 1 vista por baixo (topo interno): u = X, v = Y
-    v1 = Vista(f, 125, 100, s, "FACE 1 (topo, vista por baixo)", (125, 133))
-    v1.ret(g.XI0, g.XI1, -g.YI, g.YI, lw=0.8)
-    for nome, (a, b, c, d, e, h) in g.CALCOS:
-        if "topo" in nome:
-            v1.ret(a, b, c, d, fill=True, fc=ESTILO["pe30"]["fc"], hatch="xxx", lw=0.5)
-    v1.ret(g.DIV_X0, g.COMP_X0, -g.YI, g.YI, fill=True, fc=ESTILO["madeira"]["fc"], hatch="////", lw=0.4)
-    topo = [n for n in g.CALCOS if "topo" in n[0]]
-    v1.cadeia_h([g.XI0] + [v for _, lim in topo for v in lim[:2]] + [g.DIV_X0], -g.YI, -6)
-    v1.cota_v(-g.YI, g.YI, g.XI1, 6)
+    # divisória, lado do nobreak, com rebaixo para tomadas e entrada CA: u = Y, v = Z
+    vd = Vista(f, 300, 160, s, "FORRO DA DIVISÓRIA (lado do nobreak)", (300, 268))
+    vd.ret(-g.YI, g.YI, g.Z_BASE, g.Z_TOPO_INT, lw=0.8, fill=True, fc=ESTILO["madeira"]["fc"], hatch="////")
+    a, b, c, d, e, h = lim["Forro_PE30_divisoria"]
+    vd.ret(c, d, e, h, **st30)
+    r = g.REBAIXO_TRASEIRO
+    vd.ret(r[2], r[3], r[4], r[5], fill=True, fc="white", ls="--", lw=0.6)
+    vd.texto((r[2] + r[3]) / 2, (r[4] + r[5]) / 2, "rebaixo\n10 mm", fontsize=5, rotation=90)
+    vd.cadeia_h([-g.YI, c, r[2], r[3], d, g.YI], g.Z_BASE, -6)
+    vd.cadeia_v([g.Z_BASE, r[4], r[5], h], g.YI, 6)
 
-    # face 3 vista por dentro e divisória (u = Y)
-    v3 = Vista(f, 300, 160, s, "FACE 3 (interna)", (300, 268))
-    v3.ret(-g.YI, g.YI, g.Z_BASE, g.Z_TOPO_INT, lw=0.8)
-    fr = [lim for n, lim in g.CALCOS if "frente" in n and "lateral" not in n and "topo" not in n]
-    for a, b, c, d, e, h in fr:
-        v3.ret(c, d, e, h, fill=True, fc=ESTILO["pe30"]["fc"], hatch="xxx", lw=0.5)
-    v3.cadeia_h([-g.YI] + sorted(v for lim in fr for v in lim[2:4]) + [g.YI], g.Z_BASE, -6)
-    v3.cota_v(g.CZ0, g.CZ1, g.YI, 6)
+    # fundo falso visto por baixo, escala 1:2: u = Y (horizontal), v = X
+    s2 = 0.5
+    xm = (g.COMP_X0 + g.XI1) / 2
+    vf = Vista(f, 125, 100 - xm * s2, s2, "FUNDO FALSO (vista por baixo), 1:2", (125, 140))
+    vf.ret(-g.YI, g.YI, g.COMP_X0, g.XI1, fill=True, fc=ESTILO["eva"]["fc"], lw=0.8)
+    for x in g.IMA_X:
+        for sy in (-1, 1):
+            u0, u1 = sorted((sy * g.YI, sy * (g.YI - 1)))
+            vf.ret(u0, u1, x - g.IMA_R - 1, x + g.IMA_R + 1, fill=True, fc="#bbb", lw=0.4)
+    vf.circ(0, xm, g.CHAVE_R, ls="--", ec="white", lw=0.6)
+    vf.texto(0, xm, "disco de aço Ø30\n2 mm abaixo da superfície", fontsize=4.5, color="white")
+    vf.cota_h(-g.YI, g.YI, g.COMP_X0, -6, texto="256 (sem folga)")
+    vf.cadeia_v([g.COMP_X0, g.IMA_X[0], g.IMA_X[1], g.XI1], g.YI, 6)
+    vf.texto(-g.YI - 22, xm, "disco de aço\nna borda (4x)", fontsize=4.5)
 
-    vd = Vista(f, 300, 55, s, "DIVISÓRIA (lado do nobreak)", (300, 155))
-    vd.ret(-g.YI, g.YI, g.Z_BASE + 3, g.Z_TOPO_INT, lw=0.8, fill=True, fc=ESTILO["madeira"]["fc"], hatch="////")
-    dv = [lim for n, lim in g.CALCOS if "divisoria" in n]
-    for a, b, c, d, e, h in dv:
-        vd.ret(c, d, e, h, fill=True, fc=ESTILO["pe30"]["fc"], hatch="xxx", lw=0.5)
-    vd.cadeia_h([-g.YI] + sorted(v for lim in dv for v in lim[2:4]) + [g.YI], g.Z_BASE + 3, -6)
-    vd.cota_v(g.Z_BASE + 3, g.Z_TOPO_INT, g.YI, 6)
+    f.ax.text(205, 145, "FUNCIONAMENTO", fontsize=7, weight="bold")
+    for i, linha in enumerate((
+        "1. O fundo falso é um bloco de EVA 30 mm, encaixado sem folga entre as",
+        "    paredes do compartimento e rente à borda da tampa: não há fresta nem puxador.",
+        "2. Quatro ímãs de neodímio Ø10 x 3 mm ficam embutidos nas paredes laterais",
+        "    (faces 2 e 4), alinhados a discos de aço nas bordas do EVA.",
+        "3. Dois batentes 10 x 10 mm acima do EVA definem a posição rente.",
+        "4. Para retirar: levante a tampa do case, vire-a e encoste a chave-ímã",
+        "    no centro do fundo falso; ela atrai o disco de aço central e puxa o EVA.",
+        "5. A força da chave tem de superar o atrito do EVA e dos ímãs laterais:",
+        "    validar com amostra antes da fabricação.",
+    )):
+        f.ax.text(205, 139 - i * 4.2, linha, fontsize=6)
 
     f.notas([
         "NOTAS",
-        "1. Calços de polietileno expandido 30 mm colados na madeira; forro de PE 10 mm no restante.",
-        "2. Face 4 é simétrica à face 2. Cotas horizontais medidas a partir da face interna da face 3.",
-        "3. Calços da divisória: posição a confirmar com o nobreak, para não apoiar em tomadas e ventoinhas.",
-        "4. Carga estática estimada: laterais 0,43 psi; topo 0,7 psi; frente 1,0 psi (a validar com a",
-        "    densidade da espuma informada pela Som Case).",
+        "1. O forro de PE 10 mm foi eliminado: faces 1, 2, 3, 4 e a divisória recebem PE 30 mm na face inteira.",
+        "2. Face 4 é simétrica à face 2. O compartimento do cabo não tem forro (70 mm livres).",
+        "3. Rebaixo do forro da divisória: posição aproximada das tomadas e da entrada CA; conferir no nobreak.",
+        "4. Carga estática estimada com forro de face inteira: laterais 0,25 psi; topo 0,4 psi.",
     ], y=52)
     f.salvar()
 
@@ -543,13 +577,18 @@ def folha5(pdf, sol):
     itens = [
         ("1", "1", "Tampa (faces 1 a 5)", "Compensado 10 mm + laminado TX preto", "562 x 276 x 383 (ext.)"),
         ("2", "1", "Base (face 6)", "Compensado 15 mm + laminado TX preto", "562 x 276 x 15"),
-        ("3", "1", "Divisória do compartimento do cabo", "Compensado 6 mm", "256 x 370"),
-        ("4", "1 jg", "Forro interno faces 1 a 5", "Polietileno expandido 10 mm", "conforme vistas"),
-        ("5", "4", "Calço lateral (faces 2 e 4)", "Polietileno expandido 30 mm", f"{g.CALCO_L} x {g.CZ1 - g.CZ0:g}"),
-        ("6", "2", "Calço do topo (tira transversal)", "Polietileno expandido 30 mm", f"{g.CALCO_L} x {2 * g.YI:g}"),
-        ("7", "2", "Calço frontal", "Polietileno expandido 30 mm", f"50 x {g.CZ1 - g.CZ0:g}"),
-        ("8", "2", "Calço da divisória", "Polietileno expandido 30 mm", f"25 x {g.CZ1 - g.CZ0:g}"),
+        ("3", "1", "Divisória do compartimento do cabo", "Compensado 6 mm", f"{2 * g.YI:g} x {g.IH:g}"),
+        ("4", "1", "Forro face 1 (topo)", "Polietileno expandido 30 mm", f"{g.DIV_X0 - g.XI0:g} x {2 * g.YI:g}"),
+        ("5", "1", "Forro face 3 (frente)", "Polietileno expandido 30 mm", f"{2 * g.YI:g} x {g.IH - g.CALCO:g}"),
+        ("6", "2", "Forro faces 2 e 4", "Polietileno expandido 30 mm", f"{g.DIV_X0 - g.XI0 - g.CALCO:g} x {g.IH - g.CALCO:g}"),
+        ("7", "1", "Forro da divisória (com rebaixo)", "Polietileno expandido 30 mm", f"{2 * (g.YI - g.CALCO):g} x {g.IH - g.CALCO:g}"),
+        ("8", "1", "Fundo falso, sem folga", "EVA 30 mm", f"{g.COMP:g} x {2 * g.YI:g} x {g.FUNDO:g}"),
         ("9", "1", "Apoio sob o nobreak", "EVA 10 mm", "400 x 190"),
+        ("9a", "4", "Ímã de neodímio, embutido nas faces 2 e 4", "Neodímio N35 ou superior", "Ø10 x 3"),
+        ("9b", "4", "Disco de aço nas bordas do fundo falso", "Aço", "Ø12 x 1"),
+        ("9c", "1", "Disco de aço central (alvo da chave)", "Aço", "Ø30 x 1"),
+        ("9d", "1", "Chave-ímã com pega", "Neodímio forte", "a definir em teste"),
+        ("9e", "2", "Batente do fundo falso", "Compensado", f"10 x 10 x {2 * g.YI:g}"),
         ("10", "1 jg", "Perfil macho/fêmea de fechamento", "Alumínio 10 mm", "perímetro 1676"),
         ("11", "8", "Cantoneira em L", "Alumínio 25 mm", "arestas verticais e do topo"),
         ("12", "8", "Canto bola", "Metal cromado", ""),
@@ -580,8 +619,8 @@ if __name__ == "__main__":
     os.makedirs(IMG, exist_ok=True)
     perspectiva(os.path.join(IMG, "preview_fechado.png"))
     perspectiva(os.path.join(IMG, "preview_tampa_levantada_corte.png"), dz=300, zmax=820, azim=-60, elev=20,
-                ocultar=("face2", "Forro_PE_face2", "Cantoneira", "Canto_bola_sup", "Fecho_borboleta_face2",
-                         "Tampa_face1", "Forro_PE_face1", "Calco_PE30_topo"))
+                ocultar=("face2", "Forro_PE30_face2", "Cantoneira", "Canto_bola_sup", "Fecho_borboleta_face2",
+                         "Tampa_face1", "Forro_PE30_face1", "Perfil_aluminio_macho", "Ima_neodimio_face2"))
     log("imagens de perspectiva geradas")
     sol = solidos(g.montar())
     with PdfPages(PDF) as pdf:

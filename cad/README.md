@@ -1,4 +1,4 @@
-<!-- versão 1.1 | 2026-12-10 18:30 UTC | calços de PE 30 mm, apoio de EVA 10 mm, desenho técnico em PDF -->
+<!-- versão 1.2 | 2026-12-10 19:40 UTC | forro único PE 30 mm; fundo falso magnético de EVA -->
 
 # Modelo 3D do case
 
@@ -8,10 +8,10 @@ Modelo **paramétrico e simplificado** (criação original), gerado em Python co
 
 | Arquivo | Conteúdo |
 |---------|----------|
-| `nobreak_case_assembly.step` | Assembly completo com o case fechado (71 sólidos com nome e cor) |
+| `nobreak_case_assembly.step` | Assembly completo com o case fechado (73 sólidos com nome e cor) |
 | `nobreak_case_tampa_levantada.step` | Mesmo assembly com a tampa 300 mm acima, para ver o interior |
-| `parts/*.step` | Cada peça em um arquivo separado (66 arquivos) |
-| `desenho_tecnico.pdf` | Desenho técnico A3, 5 folhas: vistas, cortes com o nobreak, nobreak cotado, calços, base e lista de materiais |
+| `parts/*.step` | Cada peça em um arquivo separado (68 arquivos) |
+| `desenho_tecnico.pdf` | Desenho técnico A3, 5 folhas: vistas, cortes com o nobreak, nobreak cotado, forro e fundo falso, base e lista de materiais |
 | `gerar_modelo.py` | Script que gera os arquivos STEP |
 | `desenho_tecnico.py` | Script que gera o PDF a partir da mesma geometria |
 | `img/` | Imagens de conferência |
@@ -22,9 +22,10 @@ Modelo **paramétrico e simplificado** (criação original), gerado em Python co
 Case_Nobreak_NSYS_K_3kVA
 ├── TAMPA_faces_1_a_5
 │   ├── Tampa_face1_topo ... Tampa_face5_traseira  (compensado 10 mm + laminado TX)
-│   ├── Forro_PE_face1 ... face5                    (polietileno 10 mm, recortado nos calços)
-│   ├── Calco_PE30_* (10 calços de polietileno 30 mm)
+│   ├── Forro_PE30_face1_topo, face2, face3, face4, divisoria (PE 30 mm, face inteira)
 │   ├── Divisoria_compartimento_cabo                (compensado 6 mm)
+│   ├── Fundo_falso_EVA_30mm + Disco_aco_* (5)       (fundo falso sem folga)
+│   ├── Ima_neodimio_face2/face4_* (4), Batente_fundo_* (2)
 │   ├── Perfil_aluminio_macho_tampa
 │   ├── Cantoneira_* (8), Canto_bola_sup_* (4)
 │   ├── Fecho_borboleta_face2 ... face5 (4)

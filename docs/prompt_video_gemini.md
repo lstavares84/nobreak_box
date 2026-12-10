@@ -1,4 +1,4 @@
-<!-- versão 1.1 | 2026-12-10 18:30 UTC | calços de PE 30 mm e apoio de EVA; altura 383/468 mm -->
+<!-- versão 1.2 | 2026-12-10 19:40 UTC | forro único de PE 30 mm; fundo falso magnético -->
 
 # Prompt para vídeo do produto no Gemini
 
@@ -18,7 +18,7 @@ Se quiser um único vídeo curto, use o **bloco C**, que resume tudo numa cena s
 ## Bloco A: contexto fixo (cole em todas as cenas)
 
 ```text
-# Bloco A | versão 1.1 | 2026-12-10 | contexto fixo do produto
+# Bloco A | versão 1.2 | 2026-12-10 | contexto fixo do produto
 
 Crie um vídeo fotorrealista de apresentação de produto, em estilo de comercial de equipamento profissional,
 com qualidade cinematográfica, 4K, proporção 16:9, 24 quadros por segundo.
@@ -38,11 +38,10 @@ O case tem DUAS PARTES:
    - perfil de alumínio na junção entre a tampa e a base;
    - 4 fechos tipo borboleta cromados, embutidos, um no centro de cada lateral, na linha de junção;
    - 2 alças de metal cromado com mola, uma em cada face menor (frente e traseira), perto do topo.
-   Interior da tampa: forro de espuma de polietileno cinza claro de 10 mm em todas as faces, e calços de
-   espuma de polietileno cinza escuro de 30 mm (faixas verticais largas nas laterais, 2 faixas transversais
-   no topo, 2 faixas estreitas na frente).
-   Perto da face traseira, uma divisória de compensado forma um compartimento estreito, aberto por baixo,
-   onde fica guardado o cabo de força enrolado.
+   Interior da tampa: forro único de espuma de polietileno cinza escuro de 30 mm cobrindo o topo, a frente
+   e as laterais. Perto da face traseira, uma divisória forma um compartimento estreito onde fica guardado
+   o cabo de força enrolado. Esse compartimento é fechado por baixo por um fundo falso de EVA preto,
+   rente à borda e sem puxador, que parece parte da tampa.
 
 PROPORÇÕES (manter sempre): o case fechado é um bloco retangular estreito e comprido.
 Medidas externas da tampa: 562 mm de comprimento x 276 mm de largura x 383 mm de altura.
@@ -77,7 +76,7 @@ ambiente sujo, câmera tremida.
 ## Bloco B: cenas (gere uma por vez, sempre com o bloco A antes)
 
 ```text
-# Bloco B | versão 1.1 | 2026-12-10 | cenas de cerca de 8 segundos
+# Bloco B | versão 1.2 | 2026-12-10 | cenas de cerca de 8 segundos
 
 CENA 1 | ABERTURA (8 s)
 O case fechado está parado no centro do estúdio, em penumbra. Uma faixa de luz percorre lentamente a
@@ -104,16 +103,16 @@ CENA 4 | TAMPA SUBINDO E INTERIOR (8 s)
 Vista três quartos de frente, um pouco acima. Duas mãos com luvas seguram as alças cromadas das faces
 menores e levantam a tampa verticalmente, devagar, até cerca de 30 cm acima. Revela-se o nobreak preto
 de pé sobre a base, com a placa de EVA preto embaixo. Dentro da tampa suspensa veem-se o forro de espuma
-cinza claro e os calços de espuma cinza escuro que encostavam no nobreak. A tampa sai de quadro para cima.
+cinza claro e o forro de espuma cinza escuro que envolvia o nobreak. A tampa sai de quadro para cima.
 Som: leve atrito de espuma e um "whoosh" suave.
-Narração: "Por dentro, calços de espuma de trinta milímetros seguram e protegem o equipamento."
+Narração: "Por dentro, espuma de trinta milímetros envolve e protege o equipamento."
 
-CENA 5 | COMPARTIMENTO DO CABO (8 s)
-Plano médio da parte de trás da base, atrás do nobreak. Sobre a base, na faixa estreita entre a traseira
-do nobreak e a borda, está o cabo de força preto enrolado, preso com uma fita de velcro, com os dois
-plugues ao lado. Uma mão com luva solta o velcro, pega o conector fêmea e o encaixa na entrada de energia
-na traseira do nobreak, perto da base. A câmera sobe devagar mostrando as tomadas e as ventoinhas.
-Narração: "O cabo de força viaja num compartimento próprio e fica pronto para ligar."
+CENA 5 | FUNDO FALSO (8 s)
+A tampa do case está de cabeça para baixo sobre uma bancada, mostrando a borda interna. Perto de uma das
+pontas, a superfície parece contínua, sem fresta. Uma mão com luva encosta um pequeno ímã vermelho com pega
+nesse ponto e puxa: um bloco de EVA preto sai, revelando o cabo de força enrolado dentro do compartimento.
+Som: um "clique" magnético suave.
+Narração: "Um fundo falso discreto guarda o cabo, e só sai com a chave magnética."
 
 CENA 6 | EM OPERAÇÃO (8 s)
 A tampa está no chão ao lado, de cabeça para baixo. O nobreak está ligado sobre a base com rodízios,

@@ -1,4 +1,4 @@
-<!-- versão 1.4 | 2026-12-10 18:30 UTC | calços de PE 30 mm, apoio de EVA 10 mm, desenho técnico -->
+<!-- versão 1.5 | 2026-12-10 19:40 UTC | forro único PE 30 mm e fundo falso magnético de EVA -->
 
 # Rascunho do pedido de orçamento para a Som Case
 
@@ -16,8 +16,11 @@ Formato: case em 2 partes.
    Medida interna (madeira a madeira): 256 x 542 x 373 mm.
    Medida externa aproximada: 276 x 562 x 383 mm.
    Dentro da tampa, uma divisória fixa de compensado de 6 mm, paralela a uma das faces menores,
-   cria um compartimento de 60 mm para o cabo de força. Ele fica aberto por baixo
-   e é fechado pela base quando a tampa está travada.
+   cria um compartimento de 70 mm para o cabo de força.
+   Esse compartimento é fechado por baixo por um FUNDO FALSO de EVA 30 mm, sem folga e rente à borda,
+   sem puxador, preso por 4 ímãs de neodímio Ø10 x 3 mm embutidos nas paredes laterais
+   (discos de aço nas bordas do EVA). Ele só sai com uma chave-ímã, que atrai um disco de aço
+   escondido no centro do EVA. Vocês conseguem fazer esse detalhe?
 
 Materiais:
 - Estrutura de 10 mm revestida em Laminado TX preto
@@ -25,10 +28,8 @@ Materiais:
 - Cantoneira em L de 25 mm e cantos de metal cromado (bola)
 - 4 fechos borboleta cromados embutidos tamanho GR (1 em cada lateral)
 - 2 alças de metal externas com mola, nas duas faces menores (276 x 383 mm)
-- Interno da tampa todo forrado com a espuma de polietileno de 10 mm
-- Calços de espuma de polietileno de 30 mm colados na madeira, segurando o nobreak com cerca de 3 mm de folga:
-  2 de 120 mm em cada lateral maior, 2 tiras de 120 mm no topo, 2 de 50 mm na frente e 2 na divisória
-  (posição na divisória a combinar, para não apertar conectores e ventoinhas)
+- Forro único de espuma de polietileno de 30 mm na face inteira (topo, frente, laterais e divisória),
+  com um rebaixo de 10 mm na divisória sobre as tomadas da traseira do nobreak
 - Rodízios: qual diâmetro e carga vocês usam? Preciso de pelo menos 2" (50 mm),
   roda de poliuretano ou borracha, 40 kg ou mais por rodízio, com e sem freio da mesma linha.
 - Fixação dos rodízios com parafuso passante e porca travante.
