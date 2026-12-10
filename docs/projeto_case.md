@@ -1,4 +1,4 @@
-<!-- versão 1.1 | 2026-12-10 16:12 UTC | acolchoamento revisto com os materiais confirmados pela Som Case (PE 10 mm + calços de EVA 30 mm) -->
+<!-- versão 1.2 | 2026-12-10 16:35 UTC | adiciona compartimento traseiro para o cabo de força; corrige tabela duplicada -->
 
 # Projeto do case: base com rodízios + tampa única
 
@@ -24,18 +24,19 @@ Em operação a tampa fica fora, então a ventilação (entrada frontal, exaust�
 
 ## 2. Dimensões propostas (cálculo próprio)
 
-| Item | Cálculo | Valor |
-|------|---------|-------|
-Medidas calculadas para os calços de EVA de 30 mm (seção 2.1):
+Medidas do nobreak usadas (ficha técnica e manual oficiais da NHS): **largura 190 mm, comprimento (profundidade) 400 mm, altura 330 mm**. No sketch: L = 400, W = 190, H = 330.
+
+Medidas calculadas com calços de EVA de 30 mm (seção 2.1) e compartimento do cabo (seção 2.2):
 
 | Item | Cálculo | Valor |
 |------|---------|-------|
 | Interno da tampa, W | 190 + 2 x 30 (calço EVA) + 2 x 3 (folga) | **256 mm** |
-| Interno da tampa, L | 400 + 2 x 30 + 2 x 3 | **466 mm** |
-| Interno da tampa, H | 330 + 30 (calço do topo) + 3 | **363 mm** |
-| Externo da tampa (parede de 10 mm) | | **276 x 486 x 373 mm** |
-| Base | mesma pegada da tampa, 276 x 486 mm, chapa de 15 mm + perfil | cerca de 25 mm |
+| Interno da tampa, L | 30 (EVA frente) + 3 + 400 + 3 + 30 (EVA) + 6 (divisória) + 60 (compartimento do cabo) + 10 (PE) | **542 mm** |
+| Interno da tampa, H | 330 + 3 + 30 (calço do topo) | **363 mm** |
+| Externo da tampa (parede de 10 mm) | | **276 x 562 x 373 mm** |
+| Base | mesma pegada da tampa, 276 x 562 mm, chapa de 15 mm + perfil | cerca de 25 mm |
 | Altura total com rodízio de 2" | 70 + 25 + 373 | **cerca de 470 mm** |
+| Peso total estimado com nobreak e cabo | | **cerca de 35 kg** |
 
 A folga de 3 mm por lado serve para a tampa deslizar sobre o nobreak sem arrastar os calços.
 
@@ -50,10 +51,29 @@ O PE expandido é bem mais macio e menos denso que o EVA. Sozinho, 10 mm de PE *
   - **Faces 2 e 4 (laterais):** 2 calços verticais em cada face, perto das quinas frontal e traseira, com cerca de 60 mm de largura e altura quase total.
   - **Face 1 (topo):** 2 tiras transversais, uma perto da frente e outra perto da traseira, com cerca de 60 mm de largura.
   - **Face 3 (frente):** 2 calços verticais nas bordas do painel frontal, fora do display e dos botões.
-  - **Face 5 (traseira):** calços só nas áreas lisas do painel traseiro, fora das ventoinhas, tomadas e conectores.
+  - **Traseira:** calços colados na **divisória** do compartimento do cabo (seção 2.2), só nas áreas lisas do painel traseiro, fora das ventoinhas, tomadas e conectores.
 - Onde não tem calço, sobra um vão de cerca de 20 mm entre o forro de PE e o nobreak. Isso é normal e ajuda a circular o ar se o case pegar sol.
 
-⚠️ A posição exata dos calços da face 5 tem de ser marcada com o nobreak na mão. Pela figura do manual, quase todo o painel traseiro tem conectores, ventoinhas ou tomadas.
+⚠️ A posição exata dos calços traseiros tem de ser marcada com o nobreak na mão. Pela figura do manual, quase todo o painel traseiro tem conectores, ventoinhas ou tomadas.
+
+### 2.2 Compartimento do cabo de força
+
+O cabo de entrada é destacável nas duas pontas, então ele viaja solto dentro do case. Proposta (criação original):
+
+- **Compartimento atrás do nobreak**, entre uma **divisória de compensado de 6 mm** (fixa na tampa, paralela à face 5) e a face 5.
+- Vão livre de **60 mm**, na largura e altura internas da tampa (236 x 363 mm depois do forro de PE).
+- A divisória vai até perto da base, com 2 a 3 mm de folga. O compartimento fica **aberto por baixo** e é fechado pela própria base quando a tampa está travada.
+- Ao levantar a tampa, o cabo fica em cima da base, atrás do nobreak, ao lado da tomada de entrada onde vai ser ligado.
+- O cabo vai enrolado em pé dentro do vão, preso com velcro ou abraçadeira de velcro.
+
+Por que atrás e não em cima:
+- Em cima a tampa ficaria cerca de 65 mm mais alta, subindo o centro de gravidade de um case que já é estreito. Atrás, o case fica mais comprido e ganha estabilidade no sentido do comprimento.
+- Em cima seria preciso uma porta ou uma divisória removível para tirar o cabo. Atrás, o cabo sai sozinho quando a tampa sobe.
+- Em operação, a faixa de 60 mm da base atrás do nobreak fica no chão, abaixo das ventoinhas, e não atrapalha a exaustão.
+
+Verificação do vão (cálculo próprio, com dados presumidos): um cabo de 1,8 m com diâmetro de cerca de 12 mm, enrolado em oval de cerca de 200 x 300 mm, dá cerca de 2 voltas. Isso ocupa cerca de 24 mm de espessura. Os plugues de 20 A (macho NBR 14136 e fêmea do lado do nobreak) têm cerca de 35 a 45 mm de espessura. O vão de 60 mm deixa folga. Cabe também um cabo de saída curto.
+
+⚠️ Meça o seu cabo: comprimento, diâmetro e as 3 medidas de cada plugue. Se algum plugue passar de 50 mm de espessura, aumente o vão.
 
 Alternativa mais simples e mais barata: **só PE de 10 mm** em tudo, com tampa de 236 x 461 x 353 mm. Ela protege contra riscos e batidas leves, mas não contra quedas e trancos de transporte, então não recomendo para 23 kg de equipamento.
 
@@ -140,7 +160,7 @@ A alternativa mais simples é **pedir os rodízios à própria Som Case**. Eles 
 
 Outras dicas:
 - Coloque os rodízios **com freio na face 3** (frente), que é a mais acessível com o pé. O manual pede o nobreak em piso sem vibração e com inclinação menor que 5°, então trave sempre em operação.
-- Empurre o case **no sentido do comprimento (L)**. Nesse sentido o tombamento só começa com cerca de 38° de inclinação.
+- Empurre o case **no sentido do comprimento (L)**. Nesse sentido o tombamento só começa com cerca de 43° de inclinação.
 
 ## 5. Alças: onde colocar
 
@@ -158,4 +178,4 @@ Se preferir alças nas faces 2 e 4 (laterais longas), dá para usar as embutidas
 2. ~~Espessura da espuma~~: resolvido, PE de 10 mm + calços de EVA de 30 mm. Falta marcar a posição dos calços da face 5.
 3. Rodízio: 2" ou 3", e se compra separado ou pela Som Case.
 4. Alças nas faces 3 e 5 (externas) ou 2 e 4 (embutidas).
-5. Se vai querer espaço para guardar o cabo de força e os cabos de saída (por exemplo, um bolso na espuma da face 1).
+5. ~~Espaço para o cabo~~: compartimento traseiro de 60 mm (seção 2.2). Falta medir o cabo e os plugues (⚠️ trena).

@@ -15,6 +15,6 @@ Parâmetros para uso em scripts e modelagem em [data/nobreak_specs.json](data/no
 
 ## Projeto do case
 
-- Conceito: base com rodízios (face 6) + tampa única (faces 1 a 5) com forro de PE 10 mm e calços de EVA 30 mm, travada por 4 fechos.
+- Conceito: base com rodízios (face 6) + tampa única (faces 1 a 5) com forro de PE 10 mm, calços de EVA 30 mm e compartimento traseiro para o cabo de força, travada por 4 fechos.
 - Proposta de medidas, materiais da Som Case e parecer sobre os rodízios: [docs/projeto_case.md](docs/projeto_case.md).
 - Rascunho do pedido de orçamento: [docs/briefing_somcase.md](docs/briefing_somcase.md).
