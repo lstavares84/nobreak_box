@@ -1,4 +1,4 @@
-<!-- versão 1.0 | 2026-12-10 15:16 UTC | criação -->
+<!-- versão 1.1 | 2026-12-10 15:42 UTC | adiciona projeto do case e briefing Som Case -->
 
 # nobreak_box
 
@@ -12,3 +12,9 @@ Projeto de um case para o nobreak **NHS NSYS Série K Online 3kVA, 6x9Ah, 220V**
 
 Detalhes completos e fontes em [docs/especificacoes_nobreak.md](docs/especificacoes_nobreak.md).
 Parâmetros para uso em scripts e modelagem em [data/nobreak_specs.json](data/nobreak_specs.json).
+
+## Projeto do case
+
+- Conceito: base com rodízios (face 6) + tampa única acolchoada (faces 1 a 5) travada por 4 fechos.
+- Proposta de medidas, materiais da Som Case e parecer sobre os rodízios: [docs/projeto_case.md](docs/projeto_case.md).
+- Rascunho do pedido de orçamento: [docs/briefing_somcase.md](docs/briefing_somcase.md).
