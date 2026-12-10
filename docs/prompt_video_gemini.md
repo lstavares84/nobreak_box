@@ -1,4 +1,4 @@
-<!-- versão 1.0 | 2026-12-10 16:50 UTC | prompt para gerar vídeo do produto no Gemini -->
+<!-- versão 1.1 | 2026-12-10 18:30 UTC | calços de PE 30 mm e apoio de EVA; altura 383/468 mm -->
 
 # Prompt para vídeo do produto no Gemini
 
@@ -18,7 +18,7 @@ Se quiser um único vídeo curto, use o **bloco C**, que resume tudo numa cena s
 ## Bloco A: contexto fixo (cole em todas as cenas)
 
 ```text
-# Bloco A | versão 1.0 | 2026-12-10 | contexto fixo do produto
+# Bloco A | versão 1.1 | 2026-12-10 | contexto fixo do produto
 
 Crie um vídeo fotorrealista de apresentação de produto, em estilo de comercial de equipamento profissional,
 com qualidade cinematográfica, 4K, proporção 16:9, 24 quadros por segundo.
@@ -28,8 +28,8 @@ O case tem DUAS PARTES:
 1) BASE COM RODÍZIOS: uma plataforma retangular baixa, de 15 mm de espessura, revestida em laminado preto
    texturizado, com borda de perfil de alumínio escovado e cantos de metal cromado arredondados (cantos bola).
    Embaixo, 4 rodízios giratórios de 2 polegadas (50 mm) com roda de poliuretano preto fosco e garfo de aço
-   zincado. Os 2 rodízios da frente têm pedal de freio. Em cima da base há um tapete antiderrapante de
-   borracha preta, onde o nobreak fica apoiado.
+   zincado. Os 2 rodízios da frente têm pedal de freio. Em cima da base há uma placa de EVA preto de
+   10 mm, onde o nobreak fica apoiado.
 2) TAMPA ÚNICA (topo e 4 laterais): uma caixa sem fundo, em compensado revestido de laminado preto
    texturizado (textura fina, levemente fosca), que desce por cima do nobreak e encaixa na base.
    Detalhes externos:
@@ -39,13 +39,14 @@ O case tem DUAS PARTES:
    - 4 fechos tipo borboleta cromados, embutidos, um no centro de cada lateral, na linha de junção;
    - 2 alças de metal cromado com mola, uma em cada face menor (frente e traseira), perto do topo.
    Interior da tampa: forro de espuma de polietileno cinza claro de 10 mm em todas as faces, e calços de
-   EVA preto de 30 mm (tiras verticais nas laterais, 2 tiras transversais no topo, 2 na frente).
+   espuma de polietileno cinza escuro de 30 mm (faixas verticais largas nas laterais, 2 faixas transversais
+   no topo, 2 faixas estreitas na frente).
    Perto da face traseira, uma divisória de compensado forma um compartimento estreito, aberto por baixo,
    onde fica guardado o cabo de força enrolado.
 
 PROPORÇÕES (manter sempre): o case fechado é um bloco retangular estreito e comprido.
-Medidas externas da tampa: 562 mm de comprimento x 276 mm de largura x 376 mm de altura.
-Altura total com rodízios: cerca de 461 mm (mais ou menos na altura do joelho de um adulto).
+Medidas externas da tampa: 562 mm de comprimento x 276 mm de largura x 383 mm de altura.
+Altura total com rodízios: cerca de 468 mm (mais ou menos na altura do joelho de um adulto).
 A largura é cerca de metade do comprimento. A altura é cerca de 2/3 do comprimento.
 
 NOBREAK (dentro do case): equipamento torre, gabinete metálico preto fosco, 400 mm de profundidade,
@@ -76,7 +77,7 @@ ambiente sujo, câmera tremida.
 ## Bloco B: cenas (gere uma por vez, sempre com o bloco A antes)
 
 ```text
-# Bloco B | versão 1.0 | 2026-12-10 | cenas de cerca de 8 segundos
+# Bloco B | versão 1.1 | 2026-12-10 | cenas de cerca de 8 segundos
 
 CENA 1 | ABERTURA (8 s)
 O case fechado está parado no centro do estúdio, em penumbra. Uma faixa de luz percorre lentamente a
@@ -102,10 +103,10 @@ Narração: "Quatro fechos borboleta embutidos travam a tampa na base."
 CENA 4 | TAMPA SUBINDO E INTERIOR (8 s)
 Vista três quartos de frente, um pouco acima. Duas mãos com luvas seguram as alças cromadas das faces
 menores e levantam a tampa verticalmente, devagar, até cerca de 30 cm acima. Revela-se o nobreak preto
-de pé sobre a base, com o tapete de borracha embaixo. Dentro da tampa suspensa veem-se o forro de espuma
-cinza claro e os calços de EVA preto que encostavam no nobreak. A tampa sai de quadro para cima.
+de pé sobre a base, com a placa de EVA preto embaixo. Dentro da tampa suspensa veem-se o forro de espuma
+cinza claro e os calços de espuma cinza escuro que encostavam no nobreak. A tampa sai de quadro para cima.
 Som: leve atrito de espuma e um "whoosh" suave.
-Narração: "Por dentro, espuma de polietileno e calços de EVA de trinta milímetros seguram o equipamento."
+Narração: "Por dentro, calços de espuma de trinta milímetros seguram e protegem o equipamento."
 
 CENA 5 | COMPARTIMENTO DO CABO (8 s)
 Plano médio da parte de trás da base, atrás do nobreak. Sobre a base, na faixa estreita entre a traseira

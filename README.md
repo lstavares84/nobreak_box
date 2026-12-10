@@ -1,4 +1,4 @@
-<!-- versão 1.3 | 2026-12-10 16:50 UTC | link para o prompt de vídeo -->
+<!-- versão 1.4 | 2026-12-10 18:30 UTC | calços de PE 30 mm; desenho técnico -->
 
 # nobreak_box
 
@@ -15,8 +15,9 @@ Parâmetros para uso em scripts e modelagem em [data/nobreak_specs.json](data/no
 
 ## Projeto do case
 
-- Conceito: base com rodízios (face 6) + tampa única (faces 1 a 5) com forro de PE 10 mm, calços de EVA 30 mm e compartimento traseiro para o cabo de força, travada por 4 fechos.
+- Conceito: base com rodízios (face 6) + tampa única (faces 1 a 5) com forro de PE 10 mm, calços de PE 30 mm, apoio de EVA 10 mm sob o nobreak e compartimento traseiro para o cabo de força, travada por 4 fechos.
 - Proposta de medidas, materiais da Som Case e parecer sobre os rodízios: [docs/projeto_case.md](docs/projeto_case.md).
 - Rascunho do pedido de orçamento: [docs/briefing_somcase.md](docs/briefing_somcase.md).
 - Modelo 3D (assembly e peças em STEP, para o Autodesk Viewer): [cad/](cad/README.md).
+- Desenho técnico em PDF (A3, 5 folhas): [cad/desenho_tecnico.pdf](cad/desenho_tecnico.pdf).
 - Prompt para gerar vídeo do produto no Gemini: [docs/prompt_video_gemini.md](docs/prompt_video_gemini.md).

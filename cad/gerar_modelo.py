@@ -1,4 +1,4 @@
-# versão 1.1 | 2026-12-10 16:45 UTC | corrige interferências estéticas (cantos bola, fechos e freio)
+# versão 1.2 | 2026-12-10 18:25 UTC | calços de PE 30 mm x 120 mm; apoio de EVA 10 mm; painel traseiro do nobreak espelhado conforme o manual
 """
 Gera o modelo 3D do case do nobreak NHS NSYS K 3kVA em STEP.
 
@@ -29,30 +29,30 @@ def log(msg):
 NB_L, NB_W, NB_H = 400, 190, 330      # nobreak (ficha técnica NHS)
 PAREDE = 10                           # compensado com laminado TX
 PE = 10                               # forro de polietileno expandido
-EVA = 30                              # calços de EVA
+CALCO = 30                            # calços de polietileno expandido de 30 mm
 FOLGA = 3                             # folga entre calço e nobreak
-TAPETE = 3                            # tapete antiderrapante na base
+APOIO = 10                            # apoio de EVA sob o nobreak (substitui o tapete)
 DIV = 6                               # divisória do compartimento do cabo
 COMP = 60                             # vão livre do compartimento do cabo
 BASE_T = 15                           # espessura da base
 RODIZIO_H = 70                        # altura total do rodízio de 2"
 
-IL = EVA + FOLGA + NB_L + FOLGA + EVA + DIV + COMP + PE   # 542
-IW = NB_W + 2 * (EVA + FOLGA)                            # 256
-IH = TAPETE + NB_H + FOLGA + EVA                         # 366
-EL, EW, EH = IL + 2 * PAREDE, IW + 2 * PAREDE, IH + PAREDE  # 562, 276, 376
+IL = CALCO + FOLGA + NB_L + FOLGA + CALCO + DIV + COMP + PE   # 542
+IW = NB_W + 2 * (CALCO + FOLGA)                              # 256
+IH = APOIO + NB_H + FOLGA + CALCO                            # 373
+EL, EW, EH = IL + 2 * PAREDE, IW + 2 * PAREDE, IH + PAREDE  # 562, 276, 383
 
 Z_BASE = RODIZIO_H + BASE_T           # topo da base = 85
 XI0, XI1 = -IL / 2, IL / 2            # limites internos em X
 YI = IW / 2                           # 128
 XE, YE = EL / 2, EW / 2               # 281, 138
-Z_TOPO_INT = Z_BASE + IH              # 451
+Z_TOPO_INT = Z_BASE + IH              # 458
 
-NB_X0 = XI0 + EVA + FOLGA             # -238
+NB_X0 = XI0 + CALCO + FOLGA           # -238
 NB_X1 = NB_X0 + NB_L                  # 162
-NB_Z0 = Z_BASE + TAPETE               # 88
-NB_Z1 = NB_Z0 + NB_H                  # 418
-DIV_X0 = NB_X1 + FOLGA + EVA          # 195
+NB_Z0 = Z_BASE + APOIO                # 95
+NB_Z1 = NB_Z0 + NB_H                  # 425
+DIV_X0 = NB_X1 + FOLGA + CALCO        # 195
 COMP_X0 = DIV_X0 + DIV                # 201
 
 # ---------------------------------------------------------------- cores (R, G, B)
@@ -62,7 +62,8 @@ COR = {
     "aluminio": cq.Color(0.78, 0.79, 0.82),
     "cromado": cq.Color(0.90, 0.90, 0.93),
     "pe": cq.Color(0.85, 0.85, 0.80),
-    "eva": cq.Color(0.15, 0.25, 0.65),
+    "pe_calco": cq.Color(0.55, 0.75, 0.90),
+    "eva": cq.Color(0.12, 0.12, 0.12),
     "borracha": cq.Color(0.20, 0.20, 0.20),
     "nobreak": cq.Color(0.30, 0.30, 0.32),
     "display": cq.Color(0.20, 0.55, 0.85),
@@ -90,31 +91,27 @@ def cilindro(r, h, eixo, centro):
     return c.translate(centro)
 
 
-# ---------------------------------------------------------------- calços de EVA
-def calcos_eva():
-    z0, z1 = NB_Z0 + 7, NB_Z1 - 7
-    lista = []
-    # faces 2 e 4 (laterais): 2 calços verticais por face
-    for sy in (-1, 1):
-        y0, y1 = sorted((sy * YI, sy * (YI - EVA)))
-        for xa in (NB_X0 + 5, NB_X1 - 65):
-            lista.append((f"Calco_EVA_lateral_{'face2' if sy < 0 else 'face4'}_{'frente' if xa < 0 else 'tras'}",
-                          caixa(xa, xa + 60, y0, y1, z0, z1)))
-    # face 1 (topo): 2 tiras transversais
-    for xa in (NB_X0 + 10, NB_X1 - 70):
-        lista.append((f"Calco_EVA_topo_{'frente' if xa < 0 else 'tras'}",
-                      caixa(xa, xa + 60, -YI, YI, Z_TOPO_INT - EVA, Z_TOPO_INT)))
-    # face 3 (frente): 2 calços verticais nas bordas do painel frontal
-    for sy in (-1, 1):
-        y0, y1 = sorted((sy * 55, sy * 95))
-        lista.append((f"Calco_EVA_frente_{'esq' if sy < 0 else 'dir'}",
-                      caixa(XI0, XI0 + EVA, y0, y1, z0, z1)))
-    # traseira: 2 calços estreitos colados na divisória (posição a confirmar com o nobreak)
-    for sy in (-1, 1):
-        y0, y1 = sorted((sy * 70, sy * 95))
-        lista.append((f"Calco_EVA_divisoria_{'esq' if sy < 0 else 'dir'}",
-                      caixa(DIV_X0 - EVA, DIV_X0, y0, y1, z0, z1)))
-    return lista
+# ---------------------------------------------------------------- calços de PE 30 mm
+# Lista única usada pelo modelo 3D e pelo desenho técnico: (nome, (x0, x1, y0, y1, z0, z1)).
+CZ0, CZ1 = NB_Z0 + 7, NB_Z1 - 7       # altura dos calços verticais
+CALCO_L = 120                         # largura dos calços laterais e das tiras do topo
+CALCOS = []
+for _sy, _face in ((-1, "face2"), (1, "face4")):          # laterais: 2 por face
+    _y0, _y1 = sorted((_sy * YI, _sy * (YI - CALCO)))
+    for _xa, _pos in ((NB_X0 + 5, "frente"), (NB_X1 - 5 - CALCO_L, "tras")):
+        CALCOS.append((f"Calco_PE30_lateral_{_face}_{_pos}", (_xa, _xa + CALCO_L, _y0, _y1, CZ0, CZ1)))
+for _xa, _pos in ((NB_X0 + 10, "frente"), (NB_X1 - 10 - CALCO_L, "tras")):   # topo: 2 tiras
+    CALCOS.append((f"Calco_PE30_topo_{_pos}", (_xa, _xa + CALCO_L, -YI, YI, Z_TOPO_INT - CALCO, Z_TOPO_INT)))
+for _sy, _lado in ((-1, "esq"), (1, "dir")):               # frente: bordas do painel frontal
+    _y0, _y1 = sorted((_sy * 45, _sy * 95))
+    CALCOS.append((f"Calco_PE30_frente_{_lado}", (XI0, XI0 + CALCO, _y0, _y1, CZ0, CZ1)))
+for _sy, _lado in ((-1, "esq"), (1, "dir")):               # divisória: bordas do painel traseiro
+    _y0, _y1 = sorted((_sy * 70, _sy * 95))
+    CALCOS.append((f"Calco_PE30_divisoria_{_lado}", (DIV_X0 - CALCO, DIV_X0, _y0, _y1, CZ0, CZ1)))
+
+
+def calcos():
+    return [(nome, caixa(*lim)) for nome, lim in CALCOS]
 
 
 # ---------------------------------------------------------------- tampa
@@ -127,7 +124,7 @@ def tampa():
     pecas.append(("Tampa_face5_traseira", caixa(XI1, XE, -YI, YI, Z_BASE, Z_TOPO_INT), "laminado"))
 
     divisoria = caixa(DIV_X0, COMP_X0, -YI, YI, Z_BASE + 3, Z_TOPO_INT)
-    calcos = calcos_eva()
+    lista_calcos = calcos()
 
     # forro de PE nas faces 1 a 5, recortado onde há calço e divisória
     forros = [
@@ -138,14 +135,14 @@ def tampa():
         ("Forro_PE_face5", caixa(XI1 - PE, XI1, -YI + PE, YI - PE, Z_BASE, Z_TOPO_INT - PE)),
     ]
     for nome, forro in forros:
-        for _, c in calcos:
+        for _, c in lista_calcos:
             forro = forro.cut(c)
         forro = forro.cut(divisoria)
         pecas.append((nome, forro, "pe"))
 
     pecas.append(("Divisoria_compartimento_cabo", divisoria, "compensado"))
-    for nome, c in calcos:
-        pecas.append((nome, c, "eva"))
+    for nome, c in lista_calcos:
+        pecas.append((nome, c, "pe_calco"))
 
     # perfil de alumínio macho (borda inferior da tampa)
     anel = caixa(-XE - 1.5, XE + 1.5, -YE - 1.5, YE + 1.5, Z_BASE + 7, Z_BASE + 25).cut(
@@ -225,7 +222,7 @@ def base():
     anel = caixa(-XE - 1.5, XE + 1.5, -YE - 1.5, YE + 1.5, RODIZIO_H - 2, Z_BASE + 7).cut(
         caixa(-XE, XE, -YE, YE, 0, Z_BASE + 30))
     pecas.append(("Perfil_aluminio_femea_base", anel, "aluminio"))
-    pecas.append(("Tapete_antiderrapante", caixa(NB_X0, NB_X1, -NB_W / 2, NB_W / 2, Z_BASE, Z_BASE + TAPETE), "borracha"))
+    pecas.append(("Apoio_EVA_10mm", caixa(NB_X0, NB_X1, -NB_W / 2, NB_W / 2, Z_BASE, Z_BASE + APOIO), "eva"))
     for sx in (-1, 1):
         for sy in (-1, 1):
             bola = cq.Workplane("XY").sphere(20).translate((sx * (XE - 8), sy * (YE - 8), RODIZIO_H + 8))
@@ -240,11 +237,11 @@ def nobreak():
     pecas = [("Nobreak_NSYS_K_3kVA_corpo", corpo, "nobreak")]
     pecas.append(("Nobreak_display", caixa(NB_X0 - 1, NB_X0, -35, 35, NB_Z1 - 90, NB_Z1 - 45), "display"))
     for i, z in enumerate((NB_Z0 + 150, NB_Z0 + 235)):
-        pecas.append((f"Nobreak_ventoinha_{i + 1}", cilindro(38, 3, "X", (NB_X1 + 1.5, 45, z)), "ventoinha"))
+        pecas.append((f"Nobreak_ventoinha_{i + 1}", cilindro(38, 3, "X", (NB_X1 + 1.5, -45, z)), "ventoinha"))
     for i in range(6):
         z = NB_Z0 + 115 + i * 30
-        pecas.append((f"Nobreak_tomada_saida_{i + 1}", caixa(NB_X1, NB_X1 + 4, -55, -25, z, z + 22), "plugue"))
-    pecas.append(("Nobreak_entrada_CA", caixa(NB_X1, NB_X1 + 6, -50, -20, NB_Z0 + 30, NB_Z0 + 55), "plugue"))
+        pecas.append((f"Nobreak_tomada_saida_{i + 1}", caixa(NB_X1, NB_X1 + 4, 25, 55, z, z + 22), "plugue"))
+    pecas.append(("Nobreak_entrada_CA", caixa(NB_X1, NB_X1 + 6, 20, 50, NB_Z0 + 30, NB_Z0 + 55), "plugue"))
     return pecas
 
 
