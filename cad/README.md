@@ -1,4 +1,4 @@
-<!-- versão 1.4 | 2026-12-11 02:15 UTC | madeira 11 mm; novo porta-cabo -->
+<!-- versão 1.5 | 2026-12-11 14:15 UTC | espessuras 8/10-11/6 mm; ímãs Ø15 x 3 -->
 
 # Modelo 3D do case
 
@@ -23,17 +23,17 @@ Modelo **paramétrico e simplificado** (criação original), gerado em Python co
 ```text
 Case_Nobreak_NSYS_K_3kVA
 ├── TAMPA_faces_1_a_5
-│   ├── Tampa_face1_topo ... Tampa_face5_traseira  (compensado 11 mm + laminado TX)
+│   ├── Tampa_face1_topo ... Tampa_face5_traseira  (compensado 8 mm + laminado TX)
 │   ├── Forro_PE30_face1_topo, face2, face3, face4, divisoria (PE 30 mm, face inteira)
-│   ├── Porta_cabo_divisoria                        (compensado 11 mm)
-│   ├── Porta_cabo_tampa_madeira_11mm               (folga 0,5 mm, chanfro 3 x 45°)
-│   ├── Porta_cabo_ima_* (2), Porta_cabo_placa_aco_* (2), Porta_cabo_bloco_* (2)
+│   ├── Porta_cabo_divisoria                        (compensado 6 mm)
+│   ├── Porta_cabo_tampa_madeira                    (compensado 8 mm, folga 0,5 mm, chanfro 3 x 45°)
+│   ├── Porta_cabo_ima_* (2, Ø15 x 3), Porta_cabo_placa_aco_* (2, Ø20 x 0,5), Porta_cabo_bloco_* (2)
 │   ├── Perfil_aluminio_macho_tampa
 │   ├── Cantoneira_* (8), Canto_bola_sup_* (4)
 │   ├── Fecho_borboleta_face2 ... face5 (4)
 │   └── Alca_metal_mola_face3, face5
 ├── BASE_face_6
-│   ├── Base_chapa_11mm, Perfil_aluminio_femea_base, Apoio_EVA_10mm
+│   ├── Base_chapa (10/11 mm), Perfil_aluminio_femea_base, Apoio_EVA_10mm
 │   ├── Canto_bola_inf_* (4)
 │   └── Rodizio_2pol_com_freio_f2/f4 e Rodizio_2pol_sem_freio_t2/t4
 └── REFERENCIA_nobreak_e_cabo
@@ -72,4 +72,4 @@ Os parâmetros (medidas do nobreak, espessuras, folgas, vão do cabo) estão no 
 
 ## Verificação
 
-Verificação de interferência entre todos os pares de sólidos do assembly fechado: **0 interferências**. Caixa envolvente total, incluindo alças e fechos: 637 x 302 x 477 mm.
+Verificação de interferência entre todos os pares de sólidos do assembly fechado: **0 interferências**. Caixa envolvente total, incluindo alças e fechos: 626 x 296 x 474 mm.

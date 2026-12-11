@@ -1,4 +1,4 @@
-<!-- versão 1.7 | 2026-12-11 02:15 UTC | madeira 11 mm; tampa do porta-cabo em madeira -->
+<!-- versão 1.8 | 2026-12-11 14:15 UTC | espessuras por custo-benefício -->
 
 # nobreak_box
 
@@ -15,7 +15,7 @@ Parâmetros para uso em scripts e modelagem em [data/nobreak_specs.json](data/no
 
 ## Projeto do case
 
-- Conceito: base com rodízios (face 6) + tampa única (faces 1 a 5) com forro único de PE 30 mm, apoio de EVA 10 mm sob o nobreak e porta-cabo traseiro (com tampa de madeira de fixação magnética), travada por 4 fechos. Toda a madeira tem 11 mm.
+- Conceito: base com rodízios (face 6) + tampa única (faces 1 a 5) com forro único de PE 30 mm, apoio de EVA 10 mm sob o nobreak e porta-cabo traseiro (com tampa de madeira de fixação magnética), travada por 4 fechos. Compensado de 8 mm na tampa, 10/11 mm na base e 6 mm na divisória.
 - Proposta de medidas, materiais da Som Case e parecer sobre os rodízios: [docs/projeto_case.md](docs/projeto_case.md).
 - Rascunho do pedido de orçamento: [docs/briefing_somcase.md](docs/briefing_somcase.md).
 - Modelo 3D (assembly e peças em STEP, para o Autodesk Viewer): [cad/](cad/README.md).

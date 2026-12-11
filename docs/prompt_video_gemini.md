@@ -1,4 +1,4 @@
-<!-- versão 1.4 | 2026-12-11 02:15 UTC | madeira 11 mm; tampa do porta-cabo em madeira -->
+<!-- versão 1.5 | 2026-12-11 14:15 UTC | medidas com tampa de 8 mm -->
 
 # Prompt para vídeo do produto no Gemini
 
@@ -44,8 +44,8 @@ O case tem DUAS PARTES:
    rente à borda da tampa do case.
 
 PROPORÇÕES (manter sempre): o case fechado é um bloco retangular estreito e comprido.
-Medidas externas da tampa: 569 mm de comprimento x 278 mm de largura x 384 mm de altura.
-Altura total com rodízios: cerca de 465 mm (mais ou menos na altura do joelho de um adulto).
+Medidas externas da tampa: 558 mm de comprimento x 272 mm de largura x 381 mm de altura.
+Altura total com rodízios: cerca de 462 mm (mais ou menos na altura do joelho de um adulto).
 A largura é cerca de metade do comprimento. A altura é cerca de 2/3 do comprimento.
 
 NOBREAK (dentro do case): equipamento torre, gabinete metálico preto fosco, 400 mm de profundidade,

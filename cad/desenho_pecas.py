@@ -1,4 +1,4 @@
-# versão 1.2 | 2026-12-11 02:10 UTC | madeira 11 mm; porta-cabo com tampa de madeira, 2 ímãs 40x30x3 e placas de aço; detalhe de folga e chanfro em destaque
+# versão 1.3 | 2026-12-11 14:05 UTC | espessuras 8/11/6 mm; ímãs Ø15 x 3 nos cantos; blocos 25 x 25 mm
 """
 Gera cad/desenho_pecas.pdf a partir da geometria de gerar_modelo.py.
 
@@ -330,7 +330,7 @@ def extra_tampa_pc(V_, off, L):
     """Rebaixos dos ímãs, pontos de pressão e detalhe ampliado da folga e do chanfro (em destaque)."""
     VERM = "#c0392b"
     vS = V_["S"]
-    rx, ry = g.IMA_REBAIXO[0], g.IMA_REBAIXO[1]
+    rx = ry = g.IMA_REBAIXO[0]
     (ax_, ay_), (bx_, by_) = [(cx - off[0], cy - off[1]) for cx, cy in g.PC_IMAS]
     vS.cadeia_h([0, ax_ - rx / 2, ax_ + rx / 2, L[0]], 0, -15)
     vS.cadeia_h([0, bx_ - rx / 2, bx_ + rx / 2, L[0]], L[1], 14)
@@ -343,33 +343,33 @@ def extra_tampa_pc(V_, off, L):
     vS.ax.annotate("X = ponto de pressão", (x, y), (x + 30, y + 6), fontsize=6, color=VERM,
                    arrowprops=dict(arrowstyle="-", lw=0.4, color=VERM))
     x, y = vS.P(ax_, ay_)
-    vS.ax.annotate("2 rebaixos 30,4 x 40,4 x 3,2\npara ímã 40 x 30 x 3", (x, y), (x + 30, y - 18), fontsize=6,
+    vS.ax.annotate("2 rebaixos Ø15,4 x 3,2\npara ímã Ø15 x 3", (x, y), (x + 30, y - 18), fontsize=6,
                    arrowprops=dict(arrowstyle="-", lw=0.4))
     # detalhe ampliado 8:1 (seção no meio da tampa), com parede e base de referência
     f = vS.f
     axd = f.fig.add_axes([150 / 420, 70 / 297, 112 / 420, 120 / 297])
     axd.set_xlim(-12, 2)
-    axd.set_ylim(-3, 12)
+    axd.set_ylim(-3, g.TAMPA_PC + 4)
     axd.set_aspect("equal")
     axd.axis("off")
     vd = V(f, 0, 0, 1)
     vd.ax = axd
-    loc = TAMPA["Porta_cabo_tampa_madeira_11mm"].translate(cq.Vector(-off[0], -off[1], -off[2]))
+    loc = TAMPA["Porta_cabo_tampa_madeira"].translate(cq.Vector(-off[0], -off[1], -off[2]))
     xsec = (ax_ + rx / 2 + L[0] - g.CHANFRO_PC) / 2   # plano fora dos rebaixos dos ímãs
     corte(vd, [("Porta_cabo_tampa", loc, None)], "X", xsec, "Y", "Z", sinal_u=-1)
     fol = g.FOLGA_PC
-    vd.ret(fol, fol + 11, -3, 12, ls="--", lw=0.8, ec="#555555")
+    vd.ret(fol, fol + 11, -3, g.TAMPA_PC + 4, ls="--", lw=0.8, ec="#555555")
     vd.ret(-12, fol + 11, -3, 0, ls=":", lw=0.6, ec="#555555")
     vd.cota_h(0, fol, 4, -1.0, texto="0,5", tam=7)
-    vd.cota_h(-g.CHANFRO_PC, 0, 8, -0.5, texto="3", tam=7)
-    vd.cota_v(11 - g.CHANFRO_PC, 11, -g.CHANFRO_PC, -2.5, texto="3", tam=7)
+    vd.cota_h(-g.CHANFRO_PC, 0, g.TAMPA_PC - g.CHANFRO_PC, -0.8, texto="3", tam=7)
+    vd.cota_v(g.TAMPA_PC - g.CHANFRO_PC, g.TAMPA_PC, -g.CHANFRO_PC, -2.5, texto="3", tam=7)
     caixa_txt = dict(boxstyle="round,pad=0.3", fc="white", ec=VERM, lw=0.8)
-    vd.ax.annotate("FOLGA 0,5 mm\npor lado", vd.P(fol / 2, 6), vd.P(1.2, 10.5), fontsize=7, color=VERM,
+    vd.ax.annotate("FOLGA 0,5 mm\npor lado", vd.P(fol / 2, g.TAMPA_PC / 2), vd.P(1.2, g.TAMPA_PC + 2.5), fontsize=7, color=VERM,
                    weight="bold", ha="center", bbox=caixa_txt,
                    arrowprops=dict(arrowstyle="-|>", lw=0.8, color=VERM, mutation_scale=8))
-    vd.ax.annotate("CHANFRO 3 x 45°", vd.P(-1.5, 9.5), vd.P(-7, 10.8), fontsize=7, color=VERM, weight="bold",
+    vd.ax.annotate("CHANFRO 3 x 45°", vd.P(-1.5, g.TAMPA_PC - 1.5), vd.P(-7, g.TAMPA_PC + 2.8), fontsize=7, color=VERM, weight="bold",
                    ha="center", bbox=caixa_txt, arrowprops=dict(arrowstyle="-|>", lw=0.8, color=VERM, mutation_scale=8))
-    vd.texto(-7, 4, "tampa do\nporta-cabo", fontsize=6, bbox=dict(fc="white", ec="none", pad=1))
+    vd.texto(-7, g.TAMPA_PC / 2 - 1, "tampa do\nporta-cabo", fontsize=6, bbox=dict(fc="white", ec="none", pad=1))
     vd.texto(1.2, 1.5, "parede\n(ref.)", fontsize=5.5, color="#555555")
     vd.texto(-7, -1.6, "base (referência)", fontsize=5.5, color="#555555")
     f.ax.add_patch(Rectangle((147, 67), 118, 126, fill=False, ec=VERM, lw=1.4))
@@ -396,11 +396,11 @@ def extra_base(V_, off, L):
 # ---------------------------------------------------------------- montagem do caderno
 def main():
     lista_pecas = [
-        ("P-01", "Painel do topo (face 1)", "Compensado 11 mm + laminado TX preto", "1", "SC-01",
+        ("P-01", "Painel do topo (face 1)", "Compensado 8 mm + laminado TX preto", "1", "SC-01",
          TAMPA["Tampa_face1_topo"], ["Laminado na face externa. Cantos e cantoneiras conforme SC-01."], None),
-        ("P-02", "Painel lateral (faces 2 e 4)", "Compensado 11 mm + laminado TX preto", "2", "SC-01",
+        ("P-02", "Painel lateral (faces 2 e 4)", "Compensado 8 mm + laminado TX preto", "2", "SC-01",
          TAMPA["Tampa_face2_lateral"], ["Painéis das faces 2 e 4 iguais. Laminado na face externa."], None),
-        ("P-03", "Painel de extremidade (faces 3 e 5)", "Compensado 11 mm + laminado TX preto", "2", "SC-01",
+        ("P-03", "Painel de extremidade (faces 3 e 5)", "Compensado 8 mm + laminado TX preto", "2", "SC-01",
          TAMPA["Tampa_face3_frente"], ["Montado entre os painéis laterais.",
                                        "Furação da alça e do fecho conforme as peças compradas (C-01)."],
          extra_extremidade),
@@ -414,20 +414,20 @@ def main():
          TAMPA["Forro_PE30_divisoria"], ["Rebaixo de 10 mm sobre as tomadas e a entrada CA do nobreak:",
                                          "posição aproximada, conferir no aparelho antes de cortar."],
          extra_forro_divisoria),
-        ("P-08", "Divisória do porta-cabo", "Compensado 11 mm", "1", "SC-02",
+        ("P-08", "Divisória do porta-cabo", "Compensado 6 mm", "1", "SC-02",
          TAMPA["Porta_cabo_divisoria"], ["Fixada entre os painéis P-02, paralela ao painel P-03 da face 5."], None),
-        ("P-09", "Bloco do porta-cabo", "Compensado 11 mm", "2", "SC-02",
+        ("P-09", "Bloco do porta-cabo", "Compensado 8 mm (sobra)", "2", "SC-02",
          TAMPA["Porta_cabo_bloco_1"], ["Colado no canto do porta-cabo, sobre a tampa, nos cantos dos ímãs.",
-                                       "Placa de aço 50 x 38 x 0,5 mm adesiva na face inferior (C-01).",
+                                       "Disco de aço Ø20 x 0,5 mm adesivo, centrado na face inferior (C-01).",
                                        "Também é o batente que deixa a tampa rente à borda."], None),
-        ("P-10", "Tampa do porta-cabo", "Compensado 11 mm + laminado TX preto", "1", "SC-02",
-         TAMPA["Porta_cabo_tampa_madeira_11mm"],
+        ("P-10", "Tampa do porta-cabo", "Compensado 8 mm + laminado TX preto", "1", "SC-02",
+         TAMPA["Porta_cabo_tampa_madeira"],
          ["Folga de 0,5 mm por lado já descontada (vão 256 x 70; tampa 255 x 69).",
           "Chanfro 3 x 45° nas arestas superiores (lado interno). Laminado na face inferior (externa).",
-          "Ímãs N35 40 x 30 x 3 colados com epóxi nos rebaixos, em cantos opostos.",
+          "Ímãs N35 Ø15 x 3 colados com epóxi nos rebaixos, junto a cantos opostos.",
           "X: pontos de pressão para retirar a tampa (cantos sem bloco)."], extra_tampa_pc),
-        ("P-11", "Chapa da base (face 6)", "Compensado 11 mm + laminado TX preto", "1", "SC-03",
-         BASE["Base_chapa_11mm"], ["Cruzes: centro dos rodízios. Furação conforme a placa do rodízio comprado.",
+        ("P-11", "Chapa da base (face 6)", "Compensado 10/11 mm + laminado TX preto", "1", "SC-03",
+         BASE["Base_chapa"], ["Cruzes: centro dos rodízios. Furação conforme a placa do rodízio comprado.",
                                    "Pontilhado: posição do apoio P-12."], extra_base),
         ("P-12", "Apoio do nobreak", "EVA 10 mm", "1", "SC-03",
          BASE["Apoio_EVA_10mm"], ["Colado na chapa P-11 conforme cota da folha P-11."], None),
@@ -455,8 +455,8 @@ def main():
             "   │     ├─ SC-02  Porta-cabo",
             "   │     │     ├─ P-08  Divisória",
             "   │     │     ├─ P-09  Bloco (2x)",
-            "   │     │     ├─ P-10  Tampa do porta-cabo (madeira 11 mm)",
-            "   │     │     └─ C-01  Ímãs 40 x 30 x 3 e placas de aço",
+            "   │     │     ├─ P-10  Tampa do porta-cabo (compensado 8 mm)",
+            "   │     │     └─ C-01  Ímãs Ø15 x 3 e discos de aço",
             "   │     └─ C-01  Perfil macho, cantoneiras, cantos, fechos, alças",
             "   ├─ SC-03  Base (face 6)",
             "   │     ├─ P-11  Chapa da base",
@@ -509,9 +509,9 @@ def main():
                 (11, selecionar(T, ("Canto_bola_sup",))), (12, selecionar(T, ("Fecho",))), (13, selecionar(T, ("Alca",)))]
         folha_subconjunto(
             pdf, n, total, "SC-01", "Subconjunto tampa", list(T.values()), explod,
-            [(1, 1, "P-01 Painel do topo", "Compensado 11 + laminado", dm(T["Tampa_face1_topo"])),
-             (2, 2, "P-02 Painel lateral", "Compensado 11 + laminado", dm(T["Tampa_face2_lateral"])),
-             (3, 2, "P-03 Painel de extremidade", "Compensado 11 + laminado", dm(T["Tampa_face3_frente"])),
+            [(1, 1, "P-01 Painel do topo", "Compensado 8 + laminado", dm(T["Tampa_face1_topo"])),
+             (2, 2, "P-02 Painel lateral", "Compensado 8 + laminado", dm(T["Tampa_face2_lateral"])),
+             (3, 2, "P-03 Painel de extremidade", "Compensado 8 + laminado", dm(T["Tampa_face3_frente"])),
              (4, 1, "P-04 Forro do topo", "PE expandido 30", dm(T["Forro_PE30_face1_topo"])),
              (5, 1, "P-05 Forro da frente", "PE expandido 30", dm(T["Forro_PE30_face3"])),
              (6, 2, "P-06 Forro lateral", "PE expandido 30", dm(T["Forro_PE30_face2"])),
@@ -531,20 +531,20 @@ def main():
         div = [T["Porta_cabo_divisoria"]]
         blocos = selecionar(T, ("Porta_cabo_bloco",))
         placas = selecionar(T, ("Porta_cabo_placa",))
-        tpc = [T["Porta_cabo_tampa_madeira_11mm"]]
+        tpc = [T["Porta_cabo_tampa_madeira"]]
         imas = selecionar(T, ("Porta_cabo_ima",))
         montado_pc = div + blocos + placas + tpc + imas
         folha_subconjunto(
             pdf, n, total, "SC-02", "Subconjunto porta-cabo", montado_pc,
             [(1, div, (0, 0, 0)), (2, blocos, (0, 0, 70)), (5, placas, (0, 0, 40)), (3, tpc, (0, 0, -90)),
              (4, imas, (0, 0, -60))],
-            [(1, 1, "P-08 Divisória", "Compensado 11", dm(div[0])),
-             (2, 2, "P-09 Bloco do porta-cabo", "Compensado 11", dm(blocos[0])),
-             (3, 1, "P-10 Tampa do porta-cabo (folga 0,5; chanfro 3x45°)", "Compensado 11 + laminado", dm(tpc[0])),
-             (4, 2, "C-01 Ímã de neodímio N35 (na tampa)", "NdFeB N35", "40 x 30 x 3"),
-             (5, 2, "C-01 Placa de aço adesiva (sob os blocos)", "Aço + 3M 300LSE", "50 x 38 x 0,5")],
+            [(1, 1, "P-08 Divisória", "Compensado 6", dm(div[0])),
+             (2, 2, "P-09 Bloco do porta-cabo", "Compensado 8", dm(blocos[0])),
+             (3, 1, "P-10 Tampa do porta-cabo (folga 0,5; chanfro 3x45°)", "Compensado 8 + laminado", dm(tpc[0])),
+             (4, 2, "C-01 Ímã de neodímio N35 em disco (na tampa)", "NdFeB N35", "Ø15 x 3"),
+             (5, 2, "C-01 Disco de aço adesivo (sob os blocos)", "Aço + 3M 300LSE", "Ø20 x 0,5")],
             ["NOTAS", "1. O porta-cabo guarda o cabo de força destacável atrás do nobreak.",
-             "2. Tampa de madeira 11 mm rente à borda: folga 0,5 mm por lado e chanfro 3 x 45° (ver P-10).",
+             "2. Tampa de compensado 8 mm rente à borda: folga 0,5 mm por lado e chanfro 3 x 45° (ver P-10).",
              "3. Ímãs em cantos opostos; blocos com placa de aço nos mesmos cantos (também são batentes).",
              "4. Para retirar: apertar um canto sem bloco (X); a tampa gira e o canto oposto desce.",
              "5. Validar a força dos ímãs com uma amostra antes da fabricação."],
@@ -557,10 +557,10 @@ def main():
         rods = rodizios()
         folha_subconjunto(
             pdf, n, total, "SC-03", "Subconjunto base", list(B.values()) + [s for r in rods for s in r],
-            [(1, [B["Base_chapa_11mm"]], (0, 0, 0)), (2, selecionar(B, ("Perfil_aluminio_femea",)), (0, 0, 70)),
+            [(1, [B["Base_chapa"]], (0, 0, 0)), (2, selecionar(B, ("Perfil_aluminio_femea",)), (0, 0, 70)),
              (3, [B["Apoio_EVA_10mm"]], (0, 0, 130)), (4, selecionar(B, ("Canto_bola_inf",)), (0, 0, 40)),
              (5, rods[0] + rods[1], (0, 0, -90)), (6, rods[2] + rods[3], (0, 0, -90))],
-            [(1, 1, "P-11 Chapa da base", "Compensado 11 + laminado", dm(B["Base_chapa_11mm"])),
+            [(1, 1, "P-11 Chapa da base", "Compensado 10/11 + laminado", dm(B["Base_chapa"])),
              (2, 1, "C-01 Perfil fêmea de fechamento", "Alumínio", f"perímetro {2 * (g.EL + g.EW):g}"),
              (3, 1, "P-12 Apoio do nobreak", "EVA 10", "400 x 190 x 10"),
              (4, 4, "C-01 Canto bola inferior", "Metal cromado", "—"),
@@ -569,7 +569,7 @@ def main():
              (7, 16, "C-01 Parafuso passante + porca travante", "Aço zincado", "conforme placa")],
             ["NOTAS", "1. Rodízios com freio do lado da face 3.",
              "2. Fixação dos rodízios com parafuso passante, nunca parafuso de madeira."],
-            itens_montado=[(1, [B["Base_chapa_11mm"]]), (3, [B["Apoio_EVA_10mm"]])])
+            itens_montado=[(1, [B["Base_chapa"]]), (3, [B["Apoio_EVA_10mm"]])])
         n += 1
 
         # ---------------- peças
@@ -596,8 +596,8 @@ def main():
             ("C-01.09", "Rodízio giratório 2\" com freio, placa", "PU ou gel, mín. 40 kg", "2", "altura total 70 mm"),
             ("C-01.10", "Rodízio giratório 2\" sem freio, placa", "PU ou gel, mín. 40 kg", "2", "mesma linha do C-01.09"),
             ("C-01.11", "Parafuso passante + porca travante", "Aço zincado", "16", "diâmetro conforme placa"),
-            ("C-01.12", "Ímã de neodímio retangular (tampa do porta-cabo)", "N35, NdFeB", "2", "40 x 30 x 3 mm"),
-            ("C-01.13", "Placa de aço adesiva (sob os blocos P-09)", "Aço, adesivo 3M 300LSE", "2", "50 x 38 x 0,5 mm"),
+            ("C-01.12", "Ímã de neodímio em disco (tampa do porta-cabo)", "N35, NdFeB", "2", "Ø15 x 3 mm"),
+            ("C-01.13", "Disco de aço adesivo (sob os blocos P-09)", "Aço, adesivo 3M 300LSE", "2", "Ø20 x 0,5 mm (cortar da placa 50 x 38)"),
             ("C-01.14", "Adesivo de contato para espumas", "—", "1", "PE e EVA no compensado"),
             ("C-01.15", "Adesivo epóxi", "—", "1", "ímãs nos rebaixos da P-10"),
         ]
