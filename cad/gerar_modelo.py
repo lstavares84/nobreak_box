@@ -1,4 +1,4 @@
-# versão 1.4 | 2026-12-10 20:25 UTC | nomenclatura: porta-cabo (tampa de EVA 30 mm com fixação magnética lateral)
+# versão 1.5 | 2026-12-11 01:50 UTC | madeira 11 mm em todas as peças; porta-cabo com tampa de madeira, folga 0,5, chanfro 3 x 45° e 2 ímãs 40 x 30 x 3 na diagonal
 """
 Gera o modelo 3D do case do nobreak NHS NSYS K 3kVA em STEP.
 
@@ -27,21 +27,23 @@ def log(msg):
 
 # ---------------------------------------------------------------- parâmetros
 NB_L, NB_W, NB_H = 400, 190, 330      # nobreak (ficha técnica NHS)
-PAREDE = 10                           # compensado com laminado TX
+MADEIRA = 11                          # espessura padrão da madeira da Som Case
+PAREDE = MADEIRA                      # compensado com laminado TX
 CALCO = 30                            # forro de polietileno expandido de 30 mm (face inteira)
 FOLGA = 3                             # folga entre calço e nobreak
 APOIO = 10                            # apoio de EVA sob o nobreak (substitui o tapete)
-DIV = 6                               # divisória do compartimento do cabo
+DIV = MADEIRA                         # divisória do porta-cabo
 COMP = 70                             # vão livre do compartimento do cabo (sem forro)
-TAMPA_PC = 30                         # tampa do porta-cabo em EVA 30 mm, encaixe justo
-BATENTE = 10                          # batentes 10 x 10 mm acima da tampa do porta-cabo
-BASE_T = 15                           # espessura da base
+TAMPA_PC = MADEIRA                    # tampa do porta-cabo em madeira 11 mm
+FOLGA_PC = 0.5                        # folga por lado entre a tampa do porta-cabo e as paredes
+CHANFRO_PC = 3                        # chanfro 3 x 45° nas arestas superiores (internas) da tampa do porta-cabo
+BASE_T = MADEIRA                      # espessura da base
 RODIZIO_H = 70                        # altura total do rodízio de 2"
 
-IL = CALCO + FOLGA + NB_L + FOLGA + CALCO + DIV + COMP        # 542
+IL = CALCO + FOLGA + NB_L + FOLGA + CALCO + DIV + COMP        # 547
 IW = NB_W + 2 * (CALCO + FOLGA)                              # 256
 IH = APOIO + NB_H + FOLGA + CALCO                            # 373
-EL, EW, EH = IL + 2 * PAREDE, IW + 2 * PAREDE, IH + PAREDE  # 562, 276, 383
+EL, EW, EH = IL + 2 * PAREDE, IW + 2 * PAREDE, IH + PAREDE  # 569, 278, 384
 
 Z_BASE = RODIZIO_H + BASE_T           # topo da base = 85
 XI0, XI1 = -IL / 2, IL / 2            # limites internos em X
@@ -105,39 +107,48 @@ FORRO30 = [
 ]
 
 # ---------------------------------------------------------------- porta-cabo
-# Compartimento para o cabo de força atrás da divisória, fechado por uma tampa de EVA 30 mm com encaixe justo.
-# Fixação: ímãs nas paredes laterais (faces 2 e 4) e discos de aço nas bordas do EVA.
-# Remoção: ferramenta magnética sobre o disco de aço central embutido no EVA.
+# Compartimento para o cabo de força atrás da divisória, fechado por uma tampa de madeira 11 mm,
+# rente à borda, com folga de 0,5 mm por lado e chanfro de 3 x 45° nas arestas superiores (lado interno).
+# Fixação: 2 ímãs N35 40 x 30 x 3 mm embutidos na face superior da tampa, em cantos opostos (diagonal),
+# atraindo placas de aço 50 x 38 x 0,5 mm adesivas sob 2 blocos de madeira fixos nos mesmos cantos.
+# Remoção: apertar um dos cantos sem ímã (pontos de pressão); a tampa gira na diagonal dos ímãs e o canto
+# oposto desce, dando onde pegar.
 # Rebaixo de 10 mm no forro da divisória, sobre as tomadas e a entrada CA (posições aproximadas, conferir no nobreak)
 REBAIXO_TRASEIRO = (DIV_X0 - CALCO, DIV_X0 - CALCO + 10, 15, 65, NB_Z0 + 20, NB_Z0 + 305)
-IMA_R, IMA_E = 5, 3                    # ímã de neodímio Ø10 x 3 mm
-IMA_X = (COMP_X0 + 18, XI1 - 18)       # 219 e 253
-IMA_Z = Z_BASE + TAMPA_PC / 2             # 100
-CHAVE_R = 15                           # disco de aço central Ø30 x 1 mm
-
-
-def imas_parede():
-    out = []
-    for sy, face in ((-1, "face2"), (1, "face4")):
-        for i, x in enumerate(IMA_X):
-            out.append((f"Porta_cabo_ima_{face}_{i + 1}", cilindro(IMA_R, IMA_E, "Y", (x, sy * (YI + IMA_E / 2), IMA_Z))))
-    return out
+IMA_DIM = (30, 40, 3)                  # ímã N35: 30 (X) x 40 (Y) x 3 mm
+IMA_REBAIXO = (30.4, 40.4, 3.2)        # alojamento do ímã na tampa
+PLACA_DIM = (38, 50, 0.5)              # placa de aço adesiva: 38 (X) x 50 (Y) x 0,5 mm
+BLOCO_DIM = (45, 55)                   # bloco de madeira 11 mm: 45 (X) x 55 (Y)
+# centros dos ímãs (cantos opostos) e pontos de pressão (outros cantos)
+PC_IMAS = ((COMP_X0 + BLOCO_DIM[0] / 2, -YI + BLOCO_DIM[1] / 2), (XI1 - BLOCO_DIM[0] / 2, YI - BLOCO_DIM[1] / 2))
+PC_PRESSAO = ((COMP_X0 + 15, YI - 15), (XI1 - 15, -YI + 15))
+Z_TAMPA_PC = Z_BASE + TAMPA_PC         # face superior da tampa do porta-cabo
 
 
 def porta_cabo():
-    discos = []
-    for sy, face in ((-1, "face2"), (1, "face4")):
-        for i, x in enumerate(IMA_X):
-            discos.append((f"Porta_cabo_disco_aco_{face}_{i + 1}", cilindro(IMA_R + 1, 1, "Y", (x, sy * (YI - 0.5), IMA_Z))))
-    alvo = ("Porta_cabo_disco_aco_central", cilindro(CHAVE_R, 1, "Z", ((COMP_X0 + XI1) / 2, 0, Z_BASE + 2.5)))
-    eva = caixa(COMP_X0, XI1, -YI, YI, Z_BASE, Z_BASE + TAMPA_PC)
-    for _, d in discos + [alvo]:
-        eva = eva.cut(d)
-    pecas = [("Porta_cabo_tampa_EVA_30mm", eva, "eva")]
-    pecas += [(n, d, "aco") for n, d in discos + [alvo]]
-    zb0, zb1 = Z_BASE + TAMPA_PC, Z_BASE + TAMPA_PC + BATENTE
-    pecas.append(("Porta_cabo_batente_divisoria", caixa(COMP_X0, COMP_X0 + BATENTE, -YI, YI, zb0, zb1), "compensado"))
-    pecas.append(("Porta_cabo_batente_face5", caixa(XI1 - BATENTE, XI1, -YI, YI, zb0, zb1), "compensado"))
+    x0, x1 = COMP_X0 + FOLGA_PC, XI1 - FOLGA_PC
+    y0, y1 = -YI + FOLGA_PC, YI - FOLGA_PC
+    tampa_pc = caixa(x0, x1, y0, y1, Z_BASE, Z_TAMPA_PC).edges(">Z").chamfer(CHANFRO_PC)
+    pecas = []
+    imas = []
+    for i, (cx, cy) in enumerate(PC_IMAS):
+        rx, ry, rz = IMA_REBAIXO
+        tampa_pc = tampa_pc.cut(caixa(cx - rx / 2, cx + rx / 2, cy - ry / 2, cy + ry / 2, Z_TAMPA_PC - rz, Z_TAMPA_PC + 1))
+        ix, iy, iz = IMA_DIM
+        imas.append((f"Porta_cabo_ima_{i + 1}", caixa(cx - ix / 2, cx + ix / 2, cy - iy / 2, cy + iy / 2,
+                                                     Z_TAMPA_PC - 0.2 - iz, Z_TAMPA_PC - 0.2), "ima"))
+        px, py, pz = PLACA_DIM
+        imas.append((f"Porta_cabo_placa_aco_{i + 1}", caixa(cx - px / 2, cx + px / 2, cy - py / 2, cy + py / 2,
+                                                           Z_TAMPA_PC, Z_TAMPA_PC + pz), "aco"))
+        bx, by = BLOCO_DIM
+        sx = 1 if cx < (COMP_X0 + XI1) / 2 else -1
+        sy = 1 if cy < 0 else -1
+        bx0 = COMP_X0 if sx > 0 else XI1 - bx
+        by0 = -YI if sy > 0 else YI - by
+        imas.append((f"Porta_cabo_bloco_{i + 1}", caixa(bx0, bx0 + bx, by0, by0 + by, Z_TAMPA_PC + pz,
+                                                       Z_TAMPA_PC + pz + MADEIRA), "compensado"))
+    pecas.append(("Porta_cabo_tampa_madeira_11mm", tampa_pc, "laminado"))
+    pecas += imas
     return pecas
 
 
@@ -157,14 +168,6 @@ def tampa():
         if nome == "Forro_PE30_divisoria":
             sol = sol.cut(caixa(*REBAIXO_TRASEIRO))   # alívio para tomadas e entrada CA do nobreak
         pecas.append((nome, sol, "pe_calco"))
-    # ímãs embutidos nas paredes laterais (rebaixo na madeira)
-    imas = imas_parede()
-    for idx, (nome, sol, cor) in enumerate(pecas):
-        if nome in ("Tampa_face2_lateral", "Tampa_face4_lateral"):
-            for _, m in imas:
-                sol = sol.cut(m)
-            pecas[idx] = (nome, sol, cor)
-    pecas += [(n, m, "ima") for n, m in imas]
     pecas += porta_cabo()
 
     # perfil de alumínio macho (borda inferior da tampa)
@@ -241,7 +244,7 @@ def rodizio(com_freio):
 
 
 def base():
-    pecas = [("Base_chapa_15mm", caixa(-XE, XE, -YE, YE, RODIZIO_H, Z_BASE), "laminado")]
+    pecas = [("Base_chapa_11mm", caixa(-XE, XE, -YE, YE, RODIZIO_H, Z_BASE), "laminado")]
     anel = caixa(-XE - 1.5, XE + 1.5, -YE - 1.5, YE + 1.5, RODIZIO_H - 2, Z_BASE + 7).cut(
         caixa(-XE, XE, -YE, YE, 0, Z_BASE + 30))
     pecas.append(("Perfil_aluminio_femea_base", anel, "aluminio"))

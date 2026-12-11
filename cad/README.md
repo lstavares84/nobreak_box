@@ -1,4 +1,4 @@
-<!-- versão 1.3 | 2026-12-10 20:55 UTC | porta-cabo; caderno de peças desenho_pecas.pdf -->
+<!-- versão 1.4 | 2026-12-11 02:15 UTC | madeira 11 mm; novo porta-cabo -->
 
 # Modelo 3D do case
 
@@ -8,10 +8,10 @@ Modelo **paramétrico e simplificado** (criação original), gerado em Python co
 
 | Arquivo | Conteúdo |
 |---------|----------|
-| `nobreak_case_assembly.step` | Assembly completo com o case fechado (73 sólidos com nome e cor) |
+| `nobreak_case_assembly.step` | Assembly completo com o case fechado (68 sólidos com nome e cor) |
 | `nobreak_case_tampa_levantada.step` | Mesmo assembly com a tampa 300 mm acima, para ver o interior |
-| `parts/*.step` | Cada peça em um arquivo separado (68 arquivos) |
-| `desenho_tecnico.pdf` | Desenho técnico A3, 5 folhas: vistas, cortes com o nobreak, nobreak cotado, forro e porta-cabo, base e lista de materiais |
+| `parts/*.step` | Cada peça em um arquivo separado (63 arquivos) |
+| `desenho_tecnico.pdf` | Desenho técnico A3, 6 folhas (a 6ª é o porta-cabo, com folga e chanfro em destaque): vistas, cortes com o nobreak, nobreak cotado, forro e porta-cabo, base e lista de materiais |
 | `desenho_pecas.pdf` | Caderno de desenhos A3, 18 folhas: índice, conjunto geral, subconjuntos (tampa, porta-cabo, base) com vista explodida e lista, 12 peças cotadas e itens comprados |
 | `gerar_modelo.py` | Script que gera os arquivos STEP |
 | `desenho_tecnico.py` | Script que gera o desenho do conjunto |
@@ -23,17 +23,17 @@ Modelo **paramétrico e simplificado** (criação original), gerado em Python co
 ```text
 Case_Nobreak_NSYS_K_3kVA
 ├── TAMPA_faces_1_a_5
-│   ├── Tampa_face1_topo ... Tampa_face5_traseira  (compensado 10 mm + laminado TX)
+│   ├── Tampa_face1_topo ... Tampa_face5_traseira  (compensado 11 mm + laminado TX)
 │   ├── Forro_PE30_face1_topo, face2, face3, face4, divisoria (PE 30 mm, face inteira)
-│   ├── Porta_cabo_divisoria                        (compensado 6 mm)
-│   ├── Porta_cabo_tampa_EVA_30mm + Porta_cabo_disco_aco_* (5)
-│   ├── Porta_cabo_ima_face2/face4_* (4), Porta_cabo_batente_* (2)
+│   ├── Porta_cabo_divisoria                        (compensado 11 mm)
+│   ├── Porta_cabo_tampa_madeira_11mm               (folga 0,5 mm, chanfro 3 x 45°)
+│   ├── Porta_cabo_ima_* (2), Porta_cabo_placa_aco_* (2), Porta_cabo_bloco_* (2)
 │   ├── Perfil_aluminio_macho_tampa
 │   ├── Cantoneira_* (8), Canto_bola_sup_* (4)
 │   ├── Fecho_borboleta_face2 ... face5 (4)
 │   └── Alca_metal_mola_face3, face5
 ├── BASE_face_6
-│   ├── Base_chapa_15mm, Perfil_aluminio_femea_base, Apoio_EVA_10mm
+│   ├── Base_chapa_11mm, Perfil_aluminio_femea_base, Apoio_EVA_10mm
 │   ├── Canto_bola_inf_* (4)
 │   └── Rodizio_2pol_com_freio_f2/f4 e Rodizio_2pol_sem_freio_t2/t4
 └── REFERENCIA_nobreak_e_cabo
@@ -72,4 +72,4 @@ Os parâmetros (medidas do nobreak, espessuras, folgas, vão do cabo) estão no 
 
 ## Verificação
 
-Verificação de interferência entre todos os pares de sólidos do assembly fechado: **0 interferências**. Caixa envolvente total, incluindo alças e fechos: 630 x 300 x 480 mm.
+Verificação de interferência entre todos os pares de sólidos do assembly fechado: **0 interferências**. Caixa envolvente total, incluindo alças e fechos: 637 x 302 x 477 mm.

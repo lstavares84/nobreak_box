@@ -1,4 +1,4 @@
-<!-- versão 1.3 | 2026-12-10 20:55 UTC | nomenclatura porta-cabo -->
+<!-- versão 1.4 | 2026-12-11 02:15 UTC | madeira 11 mm; tampa do porta-cabo em madeira -->
 
 # Prompt para vídeo do produto no Gemini
 
@@ -18,14 +18,14 @@ Se quiser um único vídeo curto, use o **bloco C**, que resume tudo numa cena s
 ## Bloco A: contexto fixo (cole em todas as cenas)
 
 ```text
-# Bloco A | versão 1.2 | 2026-12-10 | contexto fixo do produto
+# Bloco A | versão 1.3 | 2026-12-10 | contexto fixo do produto
 
 Crie um vídeo fotorrealista de apresentação de produto, em estilo de comercial de equipamento profissional,
 com qualidade cinematográfica, 4K, proporção 16:9, 24 quadros por segundo.
 
 PRODUTO: um hard case de transporte (flight case) feito sob medida para um nobreak (UPS) do tipo torre.
 O case tem DUAS PARTES:
-1) BASE COM RODÍZIOS: uma plataforma retangular baixa, de 15 mm de espessura, revestida em laminado preto
+1) BASE COM RODÍZIOS: uma plataforma retangular baixa, de 11 mm de espessura, revestida em laminado preto
    texturizado, com borda de perfil de alumínio escovado e cantos de metal cromado arredondados (cantos bola).
    Embaixo, 4 rodízios giratórios de 2 polegadas (50 mm) com roda de poliuretano preto fosco e garfo de aço
    zincado. Os 2 rodízios da frente têm pedal de freio. Em cima da base há uma placa de EVA preto de
@@ -40,12 +40,12 @@ O case tem DUAS PARTES:
    - 2 alças de metal cromado com mola, uma em cada face menor (frente e traseira), perto do topo.
    Interior da tampa: forro único de espuma de polietileno cinza escuro de 30 mm cobrindo o topo, a frente
    e as laterais. Perto da face traseira, uma divisória forma um compartimento estreito onde fica guardado
-   o cabo de força enrolado. Esse porta-cabo é fechado por baixo por uma tampa de EVA preto,
+   o cabo de força enrolado. Esse porta-cabo é fechado por baixo por uma tampa de madeira preta,
    rente à borda da tampa do case.
 
 PROPORÇÕES (manter sempre): o case fechado é um bloco retangular estreito e comprido.
-Medidas externas da tampa: 562 mm de comprimento x 276 mm de largura x 383 mm de altura.
-Altura total com rodízios: cerca de 468 mm (mais ou menos na altura do joelho de um adulto).
+Medidas externas da tampa: 569 mm de comprimento x 278 mm de largura x 384 mm de altura.
+Altura total com rodízios: cerca de 465 mm (mais ou menos na altura do joelho de um adulto).
 A largura é cerca de metade do comprimento. A altura é cerca de 2/3 do comprimento.
 
 NOBREAK (dentro do case): equipamento torre, gabinete metálico preto fosco, 400 mm de profundidade,
@@ -76,7 +76,7 @@ ambiente sujo, câmera tremida.
 ## Bloco B: cenas (gere uma por vez, sempre com o bloco A antes)
 
 ```text
-# Bloco B | versão 1.2 | 2026-12-10 | cenas de cerca de 8 segundos
+# Bloco B | versão 1.3 | 2026-12-10 | cenas de cerca de 8 segundos
 
 CENA 1 | ABERTURA (8 s)
 O case fechado está parado no centro do estúdio, em penumbra. Uma faixa de luz percorre lentamente a
@@ -109,8 +109,8 @@ Narração: "Por dentro, espuma de trinta milímetros envolve e protege o equipa
 
 CENA 5 | PORTA-CABO (8 s)
 A tampa do case está de cabeça para baixo sobre uma bancada, mostrando a borda interna. Perto de uma das
-pontas fica a tampa de EVA do porta-cabo. Uma mão com luva encosta uma pequena ferramenta magnética vermelha
-e puxa: a tampa de EVA preto sai, mostrando o cabo de força enrolado dentro do porta-cabo.
+pontas fica a tampa de madeira preta do porta-cabo, rente à borda. Um dedo com luva aperta um dos cantos da
+tampa, que gira um pouco; a mão puxa o canto oposto e a tampa sai, mostrando o cabo de força enrolado.
 Som: um "clique" magnético suave.
 Narração: "O porta-cabo guarda o cabo de força, pronto para a próxima instalação."
 
