@@ -1,4 +1,4 @@
-<!-- versão 1.8 | 2026-12-11 14:10 UTC | espessuras por custo-benefício (tampa 8, base 10/11, divisória 6); porta-cabo com ímãs Ø15 x 3 nos cantos -->
+<!-- versão 1.9 | 2026-12-11 14:30 UTC | rodízio Colson Black 41 mm, placa 60 x 43, 30 kg -->
 
 # Projeto do case: base com rodízios + tampa única
 
@@ -35,7 +35,7 @@ Madeira: a Som Case trabalha com compensado de **6, 8 e 10/11 mm**; a escolha de
 | Interno da tampa, H | 10 (apoio EVA) + 330 + 3 + 30 (forro do topo) | **373 mm** |
 | Externo da tampa (compensado de 8 mm) | | **272 x 558 x 381 mm** |
 | Base | mesma pegada da tampa, 272 x 558 mm, chapa de 10/11 mm + perfil | 11 mm |
-| Altura total com rodízio de 2" | 70 + 11 + 381 | **cerca de 462 mm** |
+| Altura total com rodízio Colson Black 41 mm | 55 (estimado) + 11 + 381 | **cerca de 447 mm** |
 | Peso total estimado com nobreak e cabo | | **cerca de 35 kg** |
 
 A folga de 3 mm por lado serve para a tampa deslizar sobre o nobreak sem arrastar o forro.
@@ -106,7 +106,7 @@ Cálculo da base (próprio, simplificado): vão de 478 mm entre os eixos dos rod
 
 Considerando uma resistência à flexão do compensado da ordem de 30 MPa (valor típico; depende da madeira e do fabricante), 6 mm fica no limite, 8 mm tem margem de cerca de 2 e flexiona demais, e 10/11 mm tem margem de cerca de 3,5. Por isso a base fica em 10/11 mm e o resto desce para 8 e 6 mm.
 
-Com a tampa em 8 mm e a divisória em 6 mm, o case fica **558 x 272 x 462 mm** (antes 569 x 278 x 465) e um pouco mais leve.
+Com a tampa em 8 mm e a divisória em 6 mm, o case fica **558 x 272 mm** e cerca de **447 mm** de altura com o rodízio de 41 mm (antes 569 x 278 x 465) e um pouco mais leve.
 
 ### 2.3 Modelo 3D
 
@@ -172,7 +172,17 @@ Na carga, o de 30 kg **atende**, mas com pouca margem para impacto.
 2. **Roda de plástico duro:** faz barulho, risca piso e passa toda a vibração para o nobreak e as baterias.
 3. **Não tem versão com freio na mesma referência:** você quer 2 com trava, então teria de misturar modelos de alturas diferentes, e o case ficaria desnivelado.
 
-### Recomendação
+### Decisão (revisão 1.9): rodízio Colson Black 41 mm
+
+Você preferiu o rodízio **Colson série Black 1-5/8" (41 mm)**, de placa, com rolamento duplo de esferas e roda de PVC, **até 30 kg** (dados da etiqueta). O modelo com freio é o **GLPBF.1.5/8.BP.E (ref. 6047)** e o sem freio é o **GLPB.1.5/8.BP.E (ref. 6045)**. Ambos têm **placa de 60 x 43 mm** ([Loja do Mecânico, 6047](https://www.lojadomecanico.com.br/produto/594903/42/492/rodizio-giratorio-158-pol-serie-black-com-freio-placa-60x43-30kg-glpbf-158-bp-e-colson-6047); [6045](https://www.lojadomecanico.com.br/produto/594901/42/492/rodizio-giratorio-glpb158bpe-com-placa-60x43-30kg-colson-6045)). O modelo 3D e os desenhos já usam esse rodízio.
+
+- **Resolve o problema 3:** a mesma linha tem versão com e sem freio, então as 4 rodas ficam na mesma altura.
+- **Carga:** cerca de 8 kg por rodízio parado e cerca de 22 kg num impacto, abaixo dos 30 kg. Atende.
+- **Continua valendo (problemas 1 e 2):** a roda é pequena e dura. Em piso liso e dentro de casa vai bem. Em soleira, cabo no chão, rua ou rampa de carro, ela pode travar e a roda dura faz barulho. Empurre devagar, sempre no sentido do comprimento, e levante pelas alças para vencer degraus.
+- **Altura:** não achei a altura total publicada. O modelo usa **55 mm** (estimativa minha). ⚠️ Meça o rodízio que você tem e me passe o valor, que eu ajusto.
+- **Estabilidade** (cálculo próprio, com rodízio de 55 mm): o centro de gravidade desce para cerca de 232 mm, e o tombamento lateral começa com cerca de 22° de inclinação.
+
+### Recomendação original (antes da decisão)
 
 Trocar por rodízio **giratório de 2" (50 mm), com placa, roda de poliuretano ou gel (borracha termoplástica), carga a partir de 40 kg por rodízio, na mesma linha com e sem freio** (para ter a mesma altura). Exemplos encontrados em pesquisa (não verifiquei as fichas completas):
 
@@ -201,6 +211,6 @@ Se preferir alças nas faces 2 e 4 (laterais longas), dá para usar as embutidas
 
 1. Medição real do nobreak (⚠️ trena).
 2. ~~Espessura da espuma~~: resolvido, forro único de PE 30 mm + apoio de EVA 10 mm. Falta conferir o rebaixo da divisória e a densidade das espumas.
-3. Rodízio: 2" ou 3", e se compra separado ou pela Som Case.
+3. ~~Rodízio~~: Colson Black 41 mm (GLPBF/GLPB 1.5/8 BP E). Falta medir a altura total (⚠️ trena).
 4. Alças nas faces 3 e 5 (externas) ou 2 e 4 (embutidas).
 5. ~~Espaço para o cabo~~: porta-cabo de 70 mm com tampa de madeira de fixação magnética (seção 2.2). Falta medir o cabo e os plugues (⚠️ trena) e testar a força dos ímãs.

@@ -1,4 +1,4 @@
-<!-- versão 1.8 | 2026-12-11 14:15 UTC | espessuras 8/10-11/6 mm; ímãs Ø15 x 3 nos cantos -->
+<!-- versão 1.9 | 2026-12-11 14:30 UTC | rodízio Colson Black 41 mm -->
 
 # Rascunho do pedido de orçamento para a Som Case
 
@@ -14,7 +14,7 @@ Formato: case em 2 partes.
    Medida externa da base: 272 x 558 mm.
 2) TAMPA ÚNICA (topo + 4 laterais), que desce por cima do nobreak e trava na base.
    Medida interna (madeira a madeira): 256 x 542 x 373 mm.
-   Medida externa aproximada: 272 x 558 x 381 mm (altura total com rodízios: cerca de 462 mm).
+   Medida externa aproximada: 272 x 558 x 381 mm (altura total com rodízios: cerca de 447 mm).
    Dentro da tampa, uma divisória fixa de compensado de 6 mm, paralela a uma das faces menores,
    cria um PORTA-CABO de 70 mm para o cabo de força.
    O porta-cabo é fechado por baixo por uma tampa de compensado 8 mm (255 x 69 mm), rente à borda,
@@ -32,8 +32,8 @@ Materiais:
 - 2 alças de metal externas com mola, nas duas faces menores (272 x 381 mm)
 - Forro único de espuma de polietileno de 30 mm na face inteira (topo, frente, laterais e divisória),
   com um rebaixo de 10 mm na divisória sobre as tomadas da traseira do nobreak
-- Rodízios: qual diâmetro e carga vocês usam? Preciso de pelo menos 2" (50 mm),
-  roda de poliuretano ou borracha, 40 kg ou mais por rodízio, com e sem freio da mesma linha.
+- Rodízios: Colson série Black 1-5/8" (41 mm), placa 60 x 43 mm, 30 kg: 2 com freio GLPBF.1.5/8.BP.E
+  e 2 sem freio GLPB.1.5/8.BP.E. Eu envio os rodízios, ou vocês conseguem comprar esse modelo?
 - Fixação dos rodízios com parafuso passante e porca travante.
 
 Peso total estimado com o nobreak e o cabo: cerca de 35 kg.

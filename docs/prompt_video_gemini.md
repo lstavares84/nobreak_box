@@ -1,4 +1,4 @@
-<!-- versão 1.5 | 2026-12-11 14:15 UTC | medidas com tampa de 8 mm -->
+<!-- versão 1.6 | 2026-12-11 14:30 UTC | rodízio Colson Black 41 mm -->
 
 # Prompt para vídeo do produto no Gemini
 
@@ -27,8 +27,8 @@ PRODUTO: um hard case de transporte (flight case) feito sob medida para um nobre
 O case tem DUAS PARTES:
 1) BASE COM RODÍZIOS: uma plataforma retangular baixa, de 11 mm de espessura, revestida em laminado preto
    texturizado, com borda de perfil de alumínio escovado e cantos de metal cromado arredondados (cantos bola).
-   Embaixo, 4 rodízios giratórios de 2 polegadas (50 mm) com roda de poliuretano preto fosco e garfo de aço
-   zincado. Os 2 rodízios da frente têm pedal de freio. Em cima da base há uma placa de EVA preto de
+   Embaixo, 4 rodízios giratórios pequenos, de 41 mm, com roda preta e garfo de aço pintado de
+   preto. Os 2 rodízios da frente têm pedal de freio. Em cima da base há uma placa de EVA preto de
    10 mm, onde o nobreak fica apoiado.
 2) TAMPA ÚNICA (topo e 4 laterais): uma caixa sem fundo, em compensado revestido de laminado preto
    texturizado (textura fina, levemente fosca), que desce por cima do nobreak e encaixa na base.
@@ -45,7 +45,7 @@ O case tem DUAS PARTES:
 
 PROPORÇÕES (manter sempre): o case fechado é um bloco retangular estreito e comprido.
 Medidas externas da tampa: 558 mm de comprimento x 272 mm de largura x 381 mm de altura.
-Altura total com rodízios: cerca de 462 mm (mais ou menos na altura do joelho de um adulto).
+Altura total com rodízios: cerca de 447 mm (mais ou menos na altura do joelho de um adulto).
 A largura é cerca de metade do comprimento. A altura é cerca de 2/3 do comprimento.
 
 NOBREAK (dentro do case): equipamento torre, gabinete metálico preto fosco, 400 mm de profundidade,
@@ -89,8 +89,8 @@ CENA 2 | RODÍZIOS E FREIO (8 s)
 Plano baixo, câmera quase no nível do piso, ao lado de um rodízio da frente. Uma mão (só mão e punho,
 com luva de trabalho preta) empurra o case devagar, que rola de forma suave sobre o piso de concreto.
 O case para. A ponta de um sapato preto pressiona o pedal de freio do rodízio, que trava com um clique.
-Foco nítido na roda de poliuretano e no garfo de aço. Som: rodar macio e o clique do freio.
-Narração: "Rodízios de duas polegadas, dois com freio, para mover e travar com segurança."
+Foco nítido na roda preta e no garfo de aço. Som: rodar macio e o clique do freio.
+Narração: "Rodízios com freio para mover e travar com segurança."
 
 CENA 3 | FECHOS (8 s)
 Plano de detalhe na junção entre a tampa e a base, numa das laterais longas. Uma mão com luva abre o

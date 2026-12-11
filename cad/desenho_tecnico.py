@@ -1,4 +1,4 @@
-# versão 1.5 | 2026-12-11 14:00 UTC | espessuras 8/11/6 mm; ímãs Ø15 x 3 nos cantos; eixo de giro indicado na folha 6
+# versão 1.6 | 2026-12-11 14:25 UTC | rodízio Colson Black 41 mm (placa 60 x 43)
 """
 Gera cad/desenho_tecnico.pdf a partir da mesma geometria de gerar_modelo.py.
 
@@ -323,7 +323,7 @@ def folha1(pdf, sol):
         "NOTAS",
         "1. Cotas em mm. Tolerância geral de fabricação a combinar com o fornecedor.",
         "2. Tampa (faces 1 a 5): compensado 8 mm revestido em laminado TX preto.",
-        "3. Base (face 6): compensado 10/11 mm; 4 rodízios giratórios de 2\" (2 com freio na face 3).",
+        "3. Base: compensado 10/11 mm; 4 rodízios Colson Black 41 mm, placa 60 x 43 (2 com freio na face 3).",
         "4. Fechos borboleta embutidos GR: 1 por face lateral. Alças de metal com mola nas faces 3 e 5.",
         "5. Cantos bola e detalhes de ferragem representados de forma simplificada.",
         "6. Perspectiva gerada do modelo 3D (cad/nobreak_case_assembly.step).",
@@ -533,7 +533,7 @@ def folha5(pdf, sol):
     for sx in (-1, 1):
         for sy in (-1, 1):
             cx, cy = sx * (g.XE - 40), sy * (g.YE - 40)
-            vb.ret(cx - 30, cx + 30, cy - 30, cy + 30, ls="--", lw=0.5)
+            vb.ret(cx - g.PLACA_ROD[0] / 2, cx + g.PLACA_ROD[0] / 2, cy - g.PLACA_ROD[1] / 2, cy + g.PLACA_ROD[1] / 2, ls="--", lw=0.5)
             vb.circ(cx, cy, 3, lw=0.5)
     vb.cota_h(-g.XE, g.XE, -g.YE, -6)
     vb.cota_h(-(g.XE - 40), g.XE - 40, -g.YE, -12)
@@ -564,8 +564,8 @@ def folha5(pdf, sol):
         ("12", "8", "Canto bola", "Metal cromado", ""),
         ("13", "4", "Fecho borboleta embutido GR", "Metal cromado", "1 por face lateral"),
         ("14", "2", "Alça de metal com mola", "Metal cromado", "faces 3 e 5"),
-        ("15", "2", "Rodízio giratório 2\" com freio", "PU ou gel, placa, mín. 40 kg", "face 3"),
-        ("16", "2", "Rodízio giratório 2\" sem freio", "PU ou gel, placa, mín. 40 kg", "face 5"),
+        ("15", "2", "Rodízio Colson Black 41 mm c/ freio GLPBF 1.5/8 BP E", "PVC, placa 60 x 43, 30 kg", "face 3"),
+        ("16", "2", "Rodízio Colson Black 41 mm s/ freio GLPB 1.5/8 BP E", "PVC, placa 60 x 43, 30 kg", "face 5"),
         ("17", "16", "Parafuso passante + porca travante", "Aço zincado", "fixação dos rodízios"),
     ]
     x, y = 30, 160

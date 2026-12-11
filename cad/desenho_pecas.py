@@ -1,4 +1,4 @@
-# versão 1.3 | 2026-12-11 14:05 UTC | espessuras 8/11/6 mm; ímãs Ø15 x 3 nos cantos; blocos 25 x 25 mm
+# versão 1.4 | 2026-12-11 14:25 UTC | rodízio Colson Black 41 mm (placa 60 x 43)
 """
 Gera cad/desenho_pecas.pdf a partir da geometria de gerar_modelo.py.
 
@@ -383,7 +383,8 @@ def extra_base(V_, off, L):
             px, py = vS.P(x, y)
             vS.ax.plot([px - 2.5, px + 2.5], [py, py], color="#c0392b", lw=0.5)
             vS.ax.plot([px, px], [py - 2.5, py + 2.5], color="#c0392b", lw=0.5)
-            vS.ax.add_patch(Rectangle((px - 30 * vS.s, py - 30 * vS.s), 60 * vS.s, 60 * vS.s, fill=False,
+            prx, pry = g.PLACA_ROD
+            vS.ax.add_patch(Rectangle((px - prx / 2 * vS.s, py - pry / 2 * vS.s), prx * vS.s, pry * vS.s, fill=False,
                                       ls="--", lw=0.4, ec="#c0392b"))
     vS.cadeia_h([0, 40, L[0] - 40, L[0]], 0, -7)
     vS.cadeia_v([0, 40, L[1] - 40, L[1]], L[0], 17)
@@ -564,8 +565,8 @@ def main():
              (2, 1, "C-01 Perfil fêmea de fechamento", "Alumínio", f"perímetro {2 * (g.EL + g.EW):g}"),
              (3, 1, "P-12 Apoio do nobreak", "EVA 10", "400 x 190 x 10"),
              (4, 4, "C-01 Canto bola inferior", "Metal cromado", "—"),
-             (5, 2, "C-01 Rodízio 2\" com freio (face 3)", "PU ou gel, mín. 40 kg", "altura 70"),
-             (6, 2, "C-01 Rodízio 2\" sem freio (face 5)", "PU ou gel, mín. 40 kg", "altura 70"),
+             (5, 2, "C-01 Rodízio Colson Black 41 mm c/ freio (face 3)", "PVC, 30 kg", f"placa 60 x 43, alt. ~{g.RODIZIO_H:g}"),
+             (6, 2, "C-01 Rodízio Colson Black 41 mm s/ freio (face 5)", "PVC, 30 kg", f"placa 60 x 43, alt. ~{g.RODIZIO_H:g}"),
              (7, 16, "C-01 Parafuso passante + porca travante", "Aço zincado", "conforme placa")],
             ["NOTAS", "1. Rodízios com freio do lado da face 3.",
              "2. Fixação dos rodízios com parafuso passante, nunca parafuso de madeira."],
@@ -593,8 +594,8 @@ def main():
             ("C-01.06", "Canto bola", "Metal cromado", "8", "4 na tampa, 4 na base"),
             ("C-01.07", "Fecho borboleta embutido GR", "Metal cromado", "4", "1 por face lateral"),
             ("C-01.08", "Alça de metal com mola", "Metal cromado", "2", "faces 3 e 5, eixo a 303 mm"),
-            ("C-01.09", "Rodízio giratório 2\" com freio, placa", "PU ou gel, mín. 40 kg", "2", "altura total 70 mm"),
-            ("C-01.10", "Rodízio giratório 2\" sem freio, placa", "PU ou gel, mín. 40 kg", "2", "mesma linha do C-01.09"),
+            ("C-01.09", "Rodízio Colson Black 1-5/8\" c/ freio GLPBF.1.5/8.BP.E (6047)", "PVC, placa 60 x 43, 30 kg", "2", f"altura ~{g.RODIZIO_H:g} mm (conferir)"),
+            ("C-01.10", "Rodízio Colson Black 1-5/8\" s/ freio GLPB.1.5/8.BP.E (6045)", "PVC, placa 60 x 43, 30 kg", "2", "mesma linha do C-01.09"),
             ("C-01.11", "Parafuso passante + porca travante", "Aço zincado", "16", "diâmetro conforme placa"),
             ("C-01.12", "Ímã de neodímio em disco (tampa do porta-cabo)", "N35, NdFeB", "2", "Ø15 x 3 mm"),
             ("C-01.13", "Disco de aço adesivo (sob os blocos P-09)", "Aço, adesivo 3M 300LSE", "2", "Ø20 x 0,5 mm (cortar da placa 50 x 38)"),

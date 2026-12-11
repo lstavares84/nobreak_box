@@ -1,4 +1,4 @@
-# versão 1.6 | 2026-12-11 13:50 UTC | espessuras por custo-benefício (tampa 8, base 11, divisória 6); porta-cabo com ímãs Ø15 x 3 nos cantos
+# versão 1.7 | 2026-12-11 14:20 UTC | rodízio Colson Black 1-5/8" (41 mm), placa 60 x 43, 30 kg, altura estimada 55 mm
 """
 Gera o modelo 3D do case do nobreak NHS NSYS K 3kVA em STEP.
 
@@ -39,7 +39,9 @@ FOLGA_PC = 0.5                        # folga por lado entre a tampa do porta-ca
 CHANFRO_PC = 3                        # chanfro 3 x 45° nas arestas superiores (internas) da tampa do porta-cabo
 BASE_T = 11                           # base: compensado 10/11 mm (peça mais carregada)
 BLOCO_T = 8                           # blocos do porta-cabo: sobra de compensado 8 mm
-RODIZIO_H = 70                        # altura total do rodízio de 2"
+RODIZIO_H = 55                        # altura total estimada do rodízio Colson Black 1-5/8" (CONFERIR com trena)
+RODA_D, RODA_L = 41, 16               # roda de PVC Ø41 mm (largura estimada)
+PLACA_ROD = (60, 43)                  # placa do rodízio 60 x 43 mm (X x Y)
 
 IL = CALCO + FOLGA + NB_L + FOLGA + CALCO + DIV + COMP        # 542
 IW = NB_W + 2 * (CALCO + FOLGA)                              # 256
@@ -224,14 +226,17 @@ def tampa():
 
 # ---------------------------------------------------------------- base
 def rodizio(com_freio):
-    placa = caixa(-30, 30, -30, 30, RODIZIO_H - 4, RODIZIO_H)
-    giro = cilindro(20, 10, "Z", (0, 0, RODIZIO_H - 9))
-    garfo = caixa(-14, 14, -16, 16, 28, RODIZIO_H - 14).cut(caixa(-30, 30, -13, 13, 0, RODIZIO_H - 16))
-    roda = cilindro(25, 22, "Y", (0, 0, 25))
+    """Rodízio giratório Colson série Black 1-5/8" (GLPBF/GLPB 1.5/8 BP E), forma simplificada."""
+    px, py = PLACA_ROD
+    placa = caixa(-px / 2, px / 2, -py / 2, py / 2, RODIZIO_H - 3, RODIZIO_H)
+    giro = cilindro(15, 6, "Z", (0, 0, RODIZIO_H - 6))
+    garfo = caixa(-11, 11, -RODA_L / 2 - 3, RODA_L / 2 + 3, RODA_D / 2 - 3, RODIZIO_H - 9).cut(
+        caixa(-30, 30, -RODA_L / 2 - 1, RODA_L / 2 + 1, 0, RODIZIO_H - 11))
+    roda = cilindro(RODA_D / 2, RODA_L, "Y", (0, 0, RODA_D / 2))
     corpo = placa.union(giro).union(garfo)
     partes = [("corpo", corpo, "cromado"), ("roda", roda, "roda")]
     if com_freio:
-        partes.append(("freio", caixa(14, 40, -10, 10, 51, 55), "freio"))
+        partes.append(("freio", caixa(11, 30, -7, 7, RODA_D + 1, RODA_D + 4), "freio"))
     return partes
 
 

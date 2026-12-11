@@ -72,4 +72,4 @@ Os parâmetros (medidas do nobreak, espessuras, folgas, vão do cabo) estão no 
 
 ## Verificação
 
-Verificação de interferência entre todos os pares de sólidos do assembly fechado: **0 interferências**. Caixa envolvente total, incluindo alças e fechos: 626 x 296 x 474 mm.
+Verificação de interferência entre todos os pares de sólidos do assembly fechado: **0 interferências**. Caixa envolvente total, incluindo alças e fechos: 626 x 296 x 459 mm.
